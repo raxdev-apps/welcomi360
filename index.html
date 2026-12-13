@@ -1,0 +1,379 @@
+<!DOCTYPE html>
+<html lang="sl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Welcomi360° – digitalna recepcija za apartmaje</title>
+<meta name="description" content="Welcomi360 by RAXDEV – digitalna recepcija za apartmaje, sobe in hotele: 360° pot do vrat, kode, navodila za naprave in lokalni nasveti v telefonu gosta. 7 jezikov, brez aplikacije. / 360° digital reception for holiday rentals and hotels.">
+<meta property="og:title" content="Welcomi360° by RAXDEV – digitalna recepcija za apartmaje">
+<meta property="og:description" content="Welcomi360 by RAXDEV – digitalna recepcija za apartmaje, sobe in hotele: 360° pot do vrat, kode, navodila za naprave in lokalni nasveti v telefonu gosta. 7 jezikov, brez aplikacije. / 360° digital reception for holiday rentals and hotels.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://raxdev-apps.github.io/welcomi360/">
+<meta name="theme-color" content="#101C23">
+<link rel="icon" type="image/svg+xml" href="icons/logo.svg">
+<meta name="claude:search" content="Sales landing page for Welcomi360, a 360° digital guest app for holiday apartments, rooms and hotels. A live 360° quick tour plays behind the headline and stops on each feature: key safe code, smart lock, Wi-Fi, ordering extras and guest rating. Below are the guest app's five sections, a working demo inside a phone frame, three display styles and setup steps. Similar to a digital welcome book or virtual tour pitch.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Manrope:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fbf8f2,#0c1a1f);--bg2:light-dark(#f1ebe0,#12252c);--ink:light-dark(#12232b,#eef3f1);--mut:light-dark(#5b6a6c,#a7b7b5);--line:light-dark(#e3d9c8,#24404a);--card:light-dark(#fff,#152d35);--em:#e0632c;--sea:#0f7b8c;--deep:#08242c}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Manrope,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Fraunces,Georgia,serif;line-height:1.05;margin:0;letter-spacing:-.01em}
+h2{font-size:clamp(30px,5vw,46px)}
+a{color:inherit}
+.w{max-width:1240px;margin:0 auto;padding:0 clamp(16px,4vw,40px)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:50px;padding:0 22px;border-radius:14px;font:800 15.5px Manrope,sans-serif;text-decoration:none;border:0;cursor:pointer}
+.btn.em{background:var(--em);color:#fff;box-shadow:0 10px 30px #e0632c55}
+.btn.gh{background:#ffffff1f;color:#fff;border:1px solid #ffffff40;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+:focus-visible{outline:3px solid #ffb27d;outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.hero{position:relative;height:100svh;min-height:620px;max-height:980px;background:var(--deep);color:#fff;overflow:hidden}
+.hero canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.hero .scrim{position:absolute;inset:0;pointer-events:none;background:linear-gradient(180deg,#08242c99 0,#08242c00 22%,#08242c00 45%,#08242cd9 78%,#08242c 100%)}
+.fade{position:absolute;inset:0;background:var(--deep);opacity:0;transition:opacity .35s;pointer-events:none}
+.fade.on{opacity:1}
+.top{position:absolute;top:0;left:0;right:0;z-index:5;display:flex;align-items:center;gap:12px;padding:16px clamp(16px,4vw,40px)}
+.logo{display:flex;align-items:center;gap:10px;font:700 19px Fraunces,serif}
+.logo b{display:grid;place-items:center;width:38px;height:38px;border-radius:12px;background:var(--em);font:800 12.5px Manrope;color:#fff}
+.lang{margin-left:auto;display:flex;gap:2px;background:#00000040;border:1px solid #ffffff30;border-radius:999px;padding:3px}
+.lang button{display:grid;place-items:center;border:0;background:none;width:36px;height:36px;border-radius:50%;cursor:pointer;padding:0;transition:background .2s}
+.lang button i{display:block;width:24px;height:24px;border-radius:50%;overflow:hidden;box-shadow:0 0 0 1px #00000040;opacity:.72;transition:opacity .2s,transform .2s}
+.lang button i svg{display:block;width:100%;height:100%}
+.lang button:hover i{opacity:1}
+.lang button.on{background:#fff}.lang button.on i{opacity:1;transform:scale(1.06)}
+@media(max-width:560px){.top{gap:6px;padding:12px 12px}.lang button{width:28px;height:28px}.lang button i{width:20px;height:20px}.lang{padding:2px}}
+.raxwrap{max-width:960px;margin:0 auto;padding:0 16px}.raxwrap .rax{margin:28px 0 10px}
+.copy{position:absolute;left:0;right:0;bottom:0;z-index:4;padding-bottom:clamp(22px,5vh,52px)}
+.copy h1{font-size:clamp(40px,7.2vw,76px);max-width:11ch}
+.copy p{font-size:clamp(16px,2vw,19px);color:#d7e6e3;max-width:46ch;margin:14px 0 22px}
+.acts{display:flex;flex-wrap:wrap;gap:10px}
+.steps{display:flex;gap:6px;margin-top:26px;max-width:620px}
+.steps button{flex:1;border:0;background:none;padding:8px 2px 0 0;text-align:left;color:#b7cbc8;font:700 12px Manrope;cursor:pointer;position:relative;min-height:44px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.steps button i{position:absolute;top:0;left:0;right:0;height:3px;border-radius:3px;background:#ffffff33;overflow:hidden}
+.steps button i b{display:block;height:100%;width:0;background:#fff}
+.steps button.on{color:#fff}
+.hs{position:absolute;z-index:3;left:0;top:0;width:0;height:0;pointer-events:none;opacity:0;transition:opacity .3s}
+.hs.on{opacity:1}
+.hs .dot{position:absolute;left:-19px;top:-19px;width:38px;height:38px;border-radius:50%;background:#2fae6f;border:3px solid #fff;box-shadow:0 0 0 0 #2fae6f99;animation:pulse 1.6s infinite}
+.hs .tap{position:absolute;left:-30px;top:-30px;width:60px;height:60px;border-radius:50%;border:3px solid #fff;opacity:0}
+.hs .tap.go{animation:tap .7s ease-out}
+.hs .hand{position:absolute;left:4px;top:10px;width:34px;height:34px;opacity:0;transition:opacity .25s,transform .35s}
+.hs .hand.on{opacity:1;transform:translate(-6px,-6px)}
+@keyframes pulse{70%{box-shadow:0 0 0 18px #2fae6f00}100%{box-shadow:0 0 0 0 #2fae6f00}}
+@keyframes tap{0%{opacity:1;transform:scale(.4)}100%{opacity:0;transform:scale(1.6)}}
+.card{position:absolute;z-index:4;left:0;top:0;width:min(300px,calc(100vw - 32px));background:#fffdf8;color:#12232b;border-radius:20px;padding:14px 16px 16px;box-shadow:0 24px 60px #0008;opacity:0;transform:translateY(14px) scale(.96);transition:opacity .35s,transform .45s cubic-bezier(.2,.9,.3,1.2)}
+.card.on{opacity:1;transform:none}
+.card small{display:block;color:#6a6f6b;font-weight:700;font-size:12.5px}
+.card strong{display:block;font:700 30px Fraunces,serif;margin:2px 0 10px;letter-spacing:.02em}
+.card .row{display:flex;gap:8px;align-items:center}
+.card .cb{flex:1;min-height:42px;border-radius:12px;background:var(--em);color:#fff;font:800 14px Manrope;display:grid;place-items:center;transition:background .3s}
+.card .cb.ok{background:#2fae6f}
+.card ol{margin:0 0 4px;padding-left:20px;font-size:14px;font-weight:600}
+.stars{font-size:28px;color:#f2b632;letter-spacing:3px}
+@media (min-width:900px){.copy h1{max-width:12ch}}
+@media (max-width:899px){.copy h1{font-size:clamp(32px,9vw,48px);max-width:none}.copy p{font-size:15.5px;margin:10px 0 16px}.steps{margin-top:18px}.steps button{font-size:11px}}
+@media (max-width:899px) and (max-height:760px){.copy p{display:none}}
+</style>
+<header class="hero" id="hero">
+  <canvas id="cv" aria-hidden="true"></canvas>
+  <div class="scrim"></div>
+  <div class="hs" id="hs"><span class="tap" id="tap"></span><span class="dot"></span><svg class="hand" id="hand" viewBox="0 0 24 24" fill="#fff" stroke="#12232b" stroke-width="1.2"><path d="M9 11V5a1.5 1.5 0 0 1 3 0v5M12 10V4a1.5 1.5 0 0 1 3 0v6M15 10V6a1.5 1.5 0 0 1 3 0v8a7 7 0 0 1-7 7c-3 0-4.5-1.5-6-4l-2-3.5a1.5 1.5 0 0 1 2.6-1.5L9 14z"/></svg></div>
+  <div class="card" id="card" aria-live="polite"></div>
+  <div class="fade" id="fade"></div>
+  <div class="top"><a class="brandlogo" href="#" id="brandLogo" aria-label="Welcomi360 by RAXDEV"></a><div class="lang" id="lang" role="group" aria-label="Language"></div></div>
+  <div class="copy"><div class="w">
+    <h1 data-k="h1">Vaš apartma. Vsa navodila. En klik.</h1>
+    <p data-k="hp">Digitalna recepcija v 360°: gost pred prihodom vidi pot do vrat, kode, navodila za vsako napravo in vaše nasvete – na telefonu, brez aplikacije in brez klicev ob polnoči.</p>
+    <div class="acts"><a class="btn em" href="#demo" data-k="c1">Preizkusite demo</a><a class="btn gh" href="#kaj" data-k="c2">Kaj dobi gost</a></div>
+    <div class="steps" id="steps"></div>
+  </div></div>
+</header>
+
+<style>
+.band{padding:clamp(64px,9vw,110px) 0}
+.kick{color:var(--em);font-weight:800;font-size:14px;margin:0 0 10px}
+.lead{color:var(--mut);font-size:18px;max-width:58ch;margin:14px 0 0}
+.feat{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:14px;margin-top:40px}
+.feat div{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:22px}
+.feat svg{width:44px;height:44px;padding:10px;border-radius:13px;background:light-dark(#fde9de,#3a2418);color:var(--em);margin-bottom:14px}
+.feat h3{font-size:22px;margin-bottom:6px}
+.feat p{margin:0;color:var(--mut);font-size:15px}
+.feat .n{float:right;font:800 13px Manrope;color:var(--mut)}
+</style>
+<section class="band" id="kaj"><div class="w">
+  <p class="kick" data-k="k1">Kaj dobi vaš gost</p>
+  <h2 data-k="h2a">Celotno bivanje v petih zavihkih</h2>
+  <p class="lead" data-k="l1">Gost odpre povezavo ali skenira QR kodo. Vse, kar mu sicer razlagate po telefonu, je že tam – v njegovem jeziku.</p>
+  <div class="feat" id="feat"></div>
+</div></section>
+
+<style>
+.demo{background:var(--deep);color:#fff}
+.demo .grid{display:grid;grid-template-columns:minmax(0,1fr);gap:40px;align-items:center}
+@media(min-width:900px){.demo .grid{grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr)}}
+.demo .lead{color:#b9cecb}
+.phone{justify-self:center;width:min(360px,100%);aspect-ratio:9/18.5;border-radius:44px;background:#05161b;padding:12px;box-shadow:0 0 0 2px #2a4a52,0 40px 90px #000a;position:relative}
+.phone .scr{position:relative;width:100%;height:100%;border-radius:33px;overflow:hidden;background:#cfe6ea url(assets/ilu/vhod_lq.jpg) center/cover}
+.phone iframe{position:absolute;inset:0;width:100%;height:100%;border:0;background:#fbf7ee}
+.phone .start{position:absolute;inset:0;display:grid;place-content:center;gap:12px;text-align:center;background:linear-gradient(180deg,#08242c40,#08242ccc);color:#fff;border:0;width:100%;cursor:pointer;font:inherit}
+.phone .start span{display:grid;place-items:center;width:76px;height:76px;margin:0 auto;border-radius:50%;background:var(--em);box-shadow:0 0 0 10px #e0632c44}
+.qr[hidden]{display:none}.qr{display:flex;gap:16px;align-items:center;margin-top:28px;background:#ffffff12;border:1px solid #ffffff26;border-radius:20px;padding:14px;max-width:440px}
+.qr #qr{flex:none;background:#fff;padding:8px;border-radius:12px;width:112px;height:112px}
+.qr #qr img,.qr #qr canvas{width:96px!important;height:96px!important}
+.qr p{margin:0;font-size:14.5px;color:#d7e6e3}
+.chk{list-style:none;padding:0;margin:26px 0 0;display:grid;gap:10px}
+.chk li{display:flex;gap:10px;font-weight:600}
+.chk li::before{content:"";flex:none;width:22px;height:22px;margin-top:1px;border-radius:50%;background:#2fae6f url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7'/%3E%3C/svg%3E") center/14px no-repeat}
+</style>
+<section class="band demo" id="demo"><div class="w grid">
+  <div>
+    <p class="kick" data-k="k2">Preizkusite sami</p>
+    <h2 data-k="h2b">To je prava aplikacija, ne posnetek</h2>
+    <p class="lead" data-k="l2">Povlecite po panorami, tapnite zeleno točko na napravi, kopirajte kodo, naročite zajtrk. Tako jo bo videl vaš gost.</p>
+    <ul class="chk"><li data-k="b1">Deluje v vsakem brskalniku – gostu ni treba ničesar nameščati</li><li data-k="b2">Slovenščina, angleščina, nemščina, italijanščina</li><li data-k="b3">Naročila pridejo naravnost na vaš WhatsApp – brez provizije</li><li data-k="b4">Odlična ocena vodi na Google/Booking, slabša pride zasebno k vam</li></ul>
+    <div class="qr" id="qrBox" hidden><div id="qr"></div><p data-k="qr">Skenirajte s telefonom in demo odprite na svojem telefonu.</p></div>
+  </div>
+  <div class="phone"><div class="scr" id="scr"><button class="start" id="start"><span><svg width="30" height="30" viewBox="0 0 24 24" fill="#fff"><path d="M8 5v14l11-7z"/></svg></span><b data-k="st">Zaženi demo</b></button></div></div>
+</div></section>
+
+<style>
+.modes{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:18px;margin-top:40px}
+.mode{background:var(--card);border:1px solid var(--line);border-radius:24px;overflow:hidden}
+.mode i{display:grid;place-items:center;aspect-ratio:2/1;background:var(--bg2) center/cover;font-style:normal}
+.mode i svg{width:52px;height:52px;color:var(--sea)}
+.mode div{padding:18px 20px 22px}
+.mode h3{font-size:24px;margin-bottom:6px}
+.mode p{margin:0;color:var(--mut);font-size:15px}
+.mode b{display:inline-block;margin-bottom:8px;font-size:12.5px;color:var(--sea)}
+</style>
+<section class="band" style="background:var(--bg2)"><div class="w">
+  <p class="kick" data-k="k3">Trije načini prikaza</p>
+  <h2 data-k="h2c">Fotografije, 3D ali ilustracija – izberete vi</h2>
+  <div class="modes">
+    <div class="mode"><i style="background-image:url(assets/vhod_lq.jpg)"></i><div><b data-k="m1t">STUDIJSKI 3D</b><h3 data-k="m1h">Izrisani prostori</h3><p data-k="m1p">Prostori, izrisani v 3D s svetlobo in sencami. Brez fotografiranja – idealno za novogradnje in prenove.</p></div></div>
+    <div class="mode"><i style="background-image:url(assets/ilu/terasa_lq.jpg)"></i><div><b data-k="m2t">ILUSTRIRANO</b><h3 data-k="m2h">Kot slikanica</h3><p data-k="m2p">Topel, prepoznaven slog z risanim nebom in morjem. Izstopa med tisoč enakimi oglasi.</p></div></div>
+    <div class="mode"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg></i><div><b data-k="m3t">RESNIČNE FOTOGRAFIJE</b><h3 data-k="m3h">Vaš pravi prostor</h3><p data-k="m3p">Posnetki 360° (npr. Insta360 X4). Gost vidi točno ta vhod, ta hodnik in ta vrata.</p></div></div>
+  </div>
+</div></section>
+
+<style>
+.how{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:30px;margin-top:44px;counter-reset:s}
+.how div{border-top:3px solid var(--ink);padding-top:16px}
+.how div::before{counter-increment:s;content:counter(s);display:block;font:700 46px Fraunces,serif;color:var(--em);line-height:1;margin-bottom:10px}
+.how h3{font-size:23px;margin-bottom:6px}
+.how p{margin:0;color:var(--mut)}
+.end{margin-top:72px;background:var(--em);color:#fff;border-radius:28px;padding:clamp(28px,5vw,56px);display:grid;gap:20px;align-items:center}
+@media(min-width:900px){.end{grid-template-columns:minmax(0,1fr) auto}}
+.end h2{font-size:clamp(28px,4.4vw,42px)}
+.end p{margin:10px 0 0;color:#ffe9dc;max-width:52ch}
+.end .btn{background:#fff;color:var(--em)}
+footer{padding:28px 0 40px;color:var(--mut);font-size:13px}
+</style>
+<section class="band"><div class="w">
+  <p class="kick" data-k="k4">Kako začnemo</p>
+  <h2 data-k="h2d">Od posnetka do gosta v treh korakih</h2>
+  <div class="how">
+    <div><h3 data-k="s1h">Posnamemo ali narišemo</h3><p data-k="s1p">Parkirišče, vhod, hodnik, apartma, terasa – pot, ki jo gost prehodi ob prihodu.</p></div>
+    <div><h3 data-k="s2h">Vnesemo vaše podatke</h3><p data-k="s2p">Kode, Wi-Fi, navodila za naprave, dodatna ponudba, vaši lokalni nasveti in kuponi.</p></div>
+    <div><h3 data-k="s3h">Gostu pošljete povezavo</h3><p data-k="s3p">Pred prihodom po e-pošti, WhatsAppu ali sporočilu na Bookingu – ali kot QR kodo na vratih.</p></div>
+  </div>
+  <div class="end"><div><h2 data-k="eh">Manj klicev. Več petic.</h2><p data-k="ep">Pokažemo vam, kako bi aplikacija izgledala za vaš objekt.</p></div><a class="btn" href="#demo" data-k="eb">Odpri demo</a></div>
+</div></section>
+<div id="raxB" class="raxwrap"></div>
+<footer><div class="w" data-k="ft">Welcomi360° · demo objekt Vila Maestral je izmišljen, kode in podatki so vzorčni.</div></footer>
+
+<script src="i18n.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<script>
+{
+/* ===== nastavitve predstavitve ===== */
+const CFG = {
+  demoUrl: ""   // javna povezava do demo aplikacije (npr. GitHub Pages) – iz nje se naredi QR koda
+};
+
+const $ = s => document.querySelector(s);
+const D2R = Math.PI / 180;
+const cl = (x, a = 0, b = 1) => x < a ? a : x > b ? b : x;
+const ease = k => k < .5 ? 4 * k * k * k : 1 - (-2 * k + 2) ** 3 / 2;
+let lang = 'en';
+try { const sv = localStorage.getItem('s360land_lang'), nv = (navigator.language || 'en').slice(0, 2).toLowerCase(); lang = (sv && window.I18N[sv]) ? sv : (window.I18N[nv] ? nv : 'en'); } catch (e) {}
+
+/* ===== prevodi (i18n.js) ===== */
+const I = window.I18N, ORDER = window.I18N_ORDER, BRAND = window.BRAND || 'Welcomi360';
+const W = () => I[lang].tour;
+const DEMO_LANGS = ['sl', 'en', 'de', 'it'];   // jeziki, ki jih že ima demo aplikacija
+const IC = {
+  arrive: '<path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.6"/>',
+  home: '<path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/><path d="M10 20v-5h4v5"/>',
+  extra: '<path d="M12 3l2.6 5.6 6 .7-4.5 4.1 1.2 6-5.3-3-5.3 3 1.2-6L3.4 9.3l6-.7z"/>',
+  guide: '<path d="M9 4L3 6v14l6-2 6 2 6-2V4l-6 2z"/><path d="M9 4v14M15 6v14"/>',
+  leave: '<path d="M14 4h5v16h-5"/><path d="M10 8l-4 4 4 4M6 12h10"/>'
+};
+const ICK = ['arrive', 'home', 'extra', 'guide', 'leave'];
+
+/* ===== quick tour: segments (yaw/pitch from the demo's hotspots) ===== */
+const SEG = [
+  { sc: 'vhod', y0: -55, p0: 6, y: 19.1, p: -3.2, f: 34, lab: w => w.lab[0],
+    card: w => `<small>${w.safe}</small><strong>0907</strong><div class="row"><span class="cb">${w.copyCode}</span></div>`, ok: w => w.copied },
+  { sc: 'hodnik', y0: 40, p0: 4, y: -31.9, p: -9.6, f: 36, lab: w => w.lab[1],
+    card: w => `<small>${w.lockT}</small><strong>1357</strong><div class="row"><span class="cb">${w.unlock}</span></div>`, ok: w => w.welcome },
+  { sc: 'apartma', y0: -60, p0: 2, y: -169.1, p: 15.8, f: 40, lab: w => w.lab[2],
+    card: w => `<small>${w.acT}</small><ol>${w.acSteps.map(x => `<li>${x}</li>`).join('')}</ol>` },
+  { sc: 'apartma', y0: -120, p0: 0, y: -135, p: -6.7, f: 42, lab: w => w.lab[3],
+    card: w => `<small>VilaMaestral_Guest</small><strong>Maestral2026!</strong><div class="row"><span class="cb">${w.wifiCopy}</span></div>`, ok: w => w.copied },
+  { sc: 'terasa', y0: -150, p0: 4, y: -88, p: -14, f: 46, lab: w => w.lab[4],
+    card: w => `<small>${w.basket}</small><strong>35 €</strong><div class="row"><span class="cb">${w.orderBtn}</span></div>`, ok: w => w.sent },
+  { sc: 'terasa', y0: -20, p0: 2, y: 0, p: -1, f: 58, lab: w => w.lab[5],
+    card: w => `<small>${w.rateQ}</small><div class="stars">★★★★★</div><div class="row" style="margin-top:8px"><span class="cb">${w.share}</span></div>`, ok: w => w.thanks }
+];
+const DUR = 3.2; // sekund na korak
+
+/* ===== WebGL ===== */
+const cv = $('#cv'), gl = cv.getContext('webgl', { antialias: false });
+const VS = 'attribute vec2 p;varying vec2 v;void main(){v=p;gl_Position=vec4(p,0.,1.);}';
+const FS = `precision highp float;varying vec2 v;uniform sampler2D T;uniform vec4 cam;
+void main(){float t=tan(cam.z*.5);vec3 d=normalize(vec3(v.x*cam.w*t,v.y*t,-1.));
+float cp=cos(cam.y),sp=sin(cam.y),cy=cos(cam.x),sy=sin(cam.x);
+float y1=d.y*cp-d.z*sp,z1=d.y*sp+d.z*cp;float x2=d.x*cy-z1*sy,z2=d.x*sy+z1*cy;
+float lon=atan(x2,-z2),lat=asin(clamp(y1,-1.,1.));
+gl_FragColor=vec4(texture2D(T,vec2(.5+lon/6.2831853,.5-lat/3.14159265)).rgb,1.);}`;
+let uCam = null;
+const tex = {};
+if (gl) {
+  const sh = (ty, src) => { const s = gl.createShader(ty); gl.shaderSource(s, src); gl.compileShader(s); return s; };
+  const pr = gl.createProgram(); gl.attachShader(pr, sh(gl.VERTEX_SHADER, VS)); gl.attachShader(pr, sh(gl.FRAGMENT_SHADER, FS)); gl.linkProgram(pr); gl.useProgram(pr);
+  gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer()); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 1, -1, -1, 1, 1, 1]), gl.STATIC_DRAW);
+  const loc = gl.getAttribLocation(pr, 'p'); gl.enableVertexAttribArray(loc); gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0);
+  uCam = gl.getUniformLocation(pr, 'cam');
+}
+const loadImg = src => new Promise((res, rej) => { const im = new Image(); im.onload = () => res(im); im.onerror = rej; im.src = src; });
+function upload(id, im) {
+  if (!gl) return; if (!tex[id]) tex[id] = gl.createTexture();
+  gl.bindTexture(gl.TEXTURE_2D, tex[id]);
+  [[gl.TEXTURE_MIN_FILTER, gl.LINEAR], [gl.TEXTURE_MAG_FILTER, gl.LINEAR], [gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE], [gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE]].forEach(([k, v]) => gl.texParameteri(gl.TEXTURE_2D, k, v));
+  gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGB, gl.RGB, gl.UNSIGNED_BYTE, im);
+}
+const SCN = [...new Set(SEG.map(s => s.sc))];
+const lqReady = Promise.all(SCN.map(id => loadImg(`assets/${id}_lq.jpg`).then(im => upload(id, im))));
+lqReady.then(() => SCN.reduce((p, id) => p.then(() => loadImg(`assets/${id}.jpg`).then(im => upload(id, im)).catch(() => {})), Promise.resolve()));
+
+/* projection (same maths as the guest app) */
+let cam = { yaw: 0, pitch: 0, fov: 80 };
+function project(yawD, pitchD) {
+  const h = yawD * D2R, q = pitchD * D2R, dx = Math.cos(q) * Math.sin(h), dy = Math.sin(q), dz = -Math.cos(q) * Math.cos(h);
+  const cy = Math.cos(cam.yaw * D2R), sy = Math.sin(cam.yaw * D2R), cp = Math.cos(cam.pitch * D2R), sp = Math.sin(cam.pitch * D2R);
+  const x1 = dx * cy + dz * sy, z1 = -dx * sy + dz * cy, y0 = dy * cp + z1 * sp, z0 = -dy * sp + z1 * cp;
+  if (z0 > -0.05) return null;
+  const W = cv.clientWidth, H = cv.clientHeight, tn = Math.tan(cam.fov * D2R / 2), a = W / H;
+  return [(x1 / -z0 / (a * tn) * 0.5 + 0.5) * W, (0.5 - y0 / -z0 / tn * 0.5) * H];
+}
+
+/* where the feature should sit on screen (NDC): right side on wide screens, upper middle on phones */
+function target(s) {
+  const W = cv.clientWidth, H = cv.clientHeight, wide = W >= 900;
+  const ox = wide ? 0.38 : 0, oy = wide ? 0.12 : 0.3, a = W / H, tn = Math.tan(s.f * D2R / 2);
+  return { yaw: s.y - Math.atan(ox * a * tn) / D2R, pitch: s.p - Math.atan(oy * tn) / D2R };
+}
+
+/* ===== timeline ===== */
+const hs = $('#hs'), card = $('#card'), hand = $('#hand'), tap = $('#tap'), fade = $('#fade');
+let seg = -1, segT0 = 0, tapped = false, cardOn = false, paused = false, lastNow = 0, pausedAt = 0;
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+function renderSteps() {
+  $('#steps').innerHTML = SEG.map((s, i) => `<button data-i="${i}" class="${i === seg ? 'on' : ''}"><i><b></b></i>${s.lab(W())}</button>`).join('');
+}
+$('#steps').onclick = e => { const b = e.target.closest('button'); if (b) startSeg(+b.dataset.i, performance.now()); };
+
+function startSeg(i, now) {
+  seg = i; segT0 = now; tapped = false; cardOn = false; setTimeout(() => fade.classList.remove('on'), 60);
+  card.classList.remove('on'); hs.classList.remove('on'); hand.classList.remove('on');
+  card.innerHTML = SEG[i].card(W());
+  document.querySelectorAll('#steps button').forEach((b, k) => { b.classList.toggle('on', k === i); b.querySelector('b').style.width = k < i ? '100%' : '0'; });
+}
+
+function frame(now) {
+  requestAnimationFrame(frame);
+  if (!gl || seg < 0) return;
+  if (paused) return;
+  const s = SEG[seg], el = (now - segT0) / 1000, u = el / DUR;
+  if (u >= 1) {
+    fade.classList.add('on');
+    if (el > DUR + 0.35) startSeg((seg + 1) % SEG.length, now);
+  }
+  // camera: glide from wide view to the feature, then a slow drift
+  const tg = target(s), k = ease(cl(u / 0.5)), dr = Math.max(0, u - 0.5) * 2;
+  let dy = ((tg.yaw - s.y0) % 360 + 540) % 360 - 180;
+  cam.yaw = s.y0 + dy * k + dr * 1.2;
+  cam.pitch = s.p0 + (tg.pitch - s.p0) * k;
+  cam.fov = 88 + (s.f - 88) * k - dr * 2;
+  // hotspot + tap + card
+  const p = project(s.y, s.p);
+  if (p) { hs.style.transform = `translate(${p[0]}px,${p[1]}px)`; }
+  hs.classList.toggle('on', !!p && u > 0.25 && u < 1);
+  if (u > 0.42 && !hand.classList.contains('on') && !tapped) hand.classList.add('on');
+  if (u > 0.55 && !tapped) {
+    tapped = true; tap.classList.remove('go'); void tap.offsetWidth; tap.classList.add('go');
+    try { navigator.vibrate && navigator.vibrate(8); } catch (e) {}
+  }
+  if (u > 0.6 && !cardOn && p) {
+    cardOn = true; hand.classList.remove('on');
+    const W = cv.clientWidth, H = cv.clientHeight, cw = card.offsetWidth, ch = card.offsetHeight;
+    let x = W >= 900 ? p[0] + 40 : (W - cw) / 2, y = W >= 900 ? p[1] - ch / 2 : p[1] - ch - 32;
+    x = cl(x, 16, W - cw - 16); y = cl(y, 70, H - ch - 16);
+    card.style.left = x + 'px'; card.style.top = y + 'px';
+    card.classList.add('on');
+  }
+  if (u > 0.78 && s.ok) { const b = card.querySelector('.cb'); if (b && !b.classList.contains('ok')) { b.classList.add('ok'); b.textContent = s.ok(W()); } }
+  const bar = document.querySelector(`#steps button[data-i="${seg}"] b`); if (bar) bar.style.width = cl(u) * 100 + '%';
+  // draw
+  const r = Math.min(2, devicePixelRatio || 1), w = cv.clientWidth * r | 0, h = cv.clientHeight * r | 0;
+  if (cv.width !== w || cv.height !== h) { cv.width = w; cv.height = h; }
+  gl.viewport(0, 0, w, h); gl.bindTexture(gl.TEXTURE_2D, tex[s.sc]);
+  gl.uniform4f(uCam, cam.yaw * D2R, cam.pitch * D2R, cam.fov * D2R, w / h);
+  gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
+}
+// stop the loop work while the hero is off-screen
+new IntersectionObserver(es => { const v = es[0].isIntersecting; if (!v && !paused) { paused = true; pausedAt = performance.now(); } else if (v && paused) { paused = false; segT0 += performance.now() - pausedAt; } }).observe($('#hero'));
+
+/* ===== language ===== */
+const flagBtns = () => ORDER.map(l => `<button data-l="${l}" class="${l === lang ? 'on' : ''}" aria-label="${I[l].name}" aria-pressed="${l === lang}" title="${I[l].name}"><i>${I[l].flag}</i></button>`).join('');
+function syncDemoLang() {
+  try { localStorage.setItem('s360_lang', JSON.stringify(lang)); } catch (e) {}
+  const fr = document.querySelector('#scr iframe'); if (fr) { try { fr.contentWindow.location.reload(); } catch (e) {} }
+}
+function applyLang() {
+  const L = I[lang], d = L.ui, br = BRAND + '°';
+  document.documentElement.lang = lang;
+  document.title = br + ' – ' + d.ttl;
+  document.querySelectorAll('[data-k]').forEach(e => { if (d[e.dataset.k] != null) e.textContent = d[e.dataset.k].replace(/\{b\}°?/g, br); });
+  $('#brandLogo').innerHTML = window.brandLogoHTML; $('#raxB').innerHTML = window.rxBanner(lang);
+  $('#lang').innerHTML = flagBtns();
+  $('#feat').innerHTML = L.feat.map((f, i) => `<div><span class="n">${i + 1}/5</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${IC[ICK[i]]}</svg><h3>${f[0]}</h3><p>${f[1]}</p></div>`).join('');
+  renderSteps();
+  if (seg >= 0) { card.innerHTML = SEG[seg].card(W()); if (tapped && SEG[seg].ok && performance.now() - segT0 > DUR * 780) { const b = card.querySelector('.cb'); if (b) { b.classList.add('ok'); b.textContent = SEG[seg].ok(W()); } } document.querySelectorAll('#steps button').forEach((b, k) => b.querySelector('b').style.width = k < seg ? '100%' : '0'); }
+}
+$('#lang').onclick = e => { const b = e.target.closest('button'); if (!b || b.dataset.l === lang) return; lang = b.dataset.l; try { localStorage.setItem('s360land_lang', lang); } catch (er) {} applyLang(); syncDemoLang(); };
+
+/* ===== demo: on phones open the full demo page, on computers inside the phone frame ===== */
+const small = () => matchMedia('(max-width:899px)').matches;
+document.querySelectorAll('a[href="#demo"]').forEach(a => a.addEventListener('click', e => { if (small()) { e.preventDefault(); location.href = 'demo.html'; } }));
+$('#start').onclick = () => { if (small()) { location.href = 'demo.html'; return; } const f = document.createElement('iframe'); f.src = 'demo.html?embed=1'; f.title = 'Welcomi360 demo'; f.allow = 'fullscreen'; $('#scr').appendChild(f); $('#start').remove(); };
+
+/* ===== QR ===== */
+const qrUrl = CFG.demoUrl || (/^https?:$/.test(location.protocol) && !/claude|localhost|127\.0\.0\.1/.test(location.hostname) ? new URL('demo.html', location.href).href : '');
+if (qrUrl && window.QRCode) { $('#qrBox').hidden = false; new QRCode($('#qr'), { text: qrUrl, width: 96, height: 96, correctLevel: QRCode.CorrectLevel.M }); }
+
+syncDemoLang();
+applyLang();
+if (gl) lqReady.then(() => { const n = performance.now(); startSeg(0, n); if (reduce) paused = false; requestAnimationFrame(frame); });
+}
+</script>
+</body>
+</html>

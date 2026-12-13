@@ -1,0 +1,1272 @@
+<!DOCTYPE html>
+<html lang="sl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Welcomi360° by RAXDEV – demo · Vila Maestral</title>
+<meta name="description" content="Welcomi360 by RAXDEV – digitalna recepcija za apartmaje, sobe in hotele: 360° pot do vrat, kode, navodila za naprave in lokalni nasveti v telefonu gosta. 7 jezikov, brez aplikacije. / 360° digital reception for holiday rentals and hotels.">
+<meta property="og:title" content="Welcomi360° by RAXDEV – demo">
+<meta property="og:description" content="Welcomi360 by RAXDEV – digitalna recepcija za apartmaje, sobe in hotele: 360° pot do vrat, kode, navodila za naprave in lokalni nasveti v telefonu gosta. 7 jezikov, brez aplikacije. / 360° digital reception for holiday rentals and hotels.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://raxdev-apps.github.io/welcomi360/demo.html">
+<meta name="theme-color" content="#101C23">
+<link rel="icon" type="image/svg+xml" href="icons/logo.svg">
+<meta name="claude:search" content="Welcomi360 demo: a mobile 360° guest app for a Dalmatian seaside villa with self check-in walkthrough, apartment appliance guide, extras, local guide and checkout. The guest picks one of three styles: an illustrated storybook look, studio-rendered 3D rooms, or real 360° photos they choose from their device. Similar to a digital welcome book or virtual tour.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&family=Manrope:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: warm host at the door — calm, cosy, a little magical; never corporate.
+   IDEA: an alpine chalet key-fob at dusk — the guest "holds" the house in their pocket.
+   PICTURE: the live 360° chalet itself, glowing windows, mountains, hotspots breathing.
+   COLOUR and TYPE: pine night #0e1d18 leads, linen ink, one ember accent; Fraunces titles, Manrope body.
+   LAYOUT: phone-shaped app shell, bottom tab bar, viewer on top, cards below; centred on desktop. */
+:root{color-scheme:light;--bg:#f6efe2;--sh:#fbf7ee;--card:#fffdf8;--card2:#f3eadb;--line:#e6d9c1;--ink:#1c2b34;--mut:#6a6f6b;--em:#d65f2a;--em2:#f08f5a;--nav:#1d86b5;--info:#2fae6f;--r:20px;--sea:#117a8b}
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
+html,body{height:100%}
+body{margin:0;background:radial-gradient(1200px 700px at 15% -10%,#bfe3e8 0,transparent 60%),radial-gradient(900px 600px at 110% 110%,#f5c9a0 0,transparent 55%),var(--bg);color:var(--ink);font:16px/1.5 Manrope,system-ui,sans-serif;overflow:hidden}
+h1,h2,h3{font-family:Fraunces,Georgia,serif;font-weight:700;line-height:1.08;margin:0;text-wrap:balance}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:2px solid var(--em2);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.app{position:relative;height:100%;max-width:480px;margin:0 auto;display:flex;flex-direction:column;background:var(--sh);box-shadow:0 0 0 1px #0000000d,0 40px 120px #3a2a1a55;overflow:hidden}
+@media(min-width:560px){.app{height:min(940px,calc(100% - 40px));margin-top:20px;border-radius:34px}}
+.top{display:flex;align-items:center;gap:10px;padding:calc(env(safe-area-inset-top) + 12px) 16px 10px;position:relative;z-index:5}
+.logo{display:flex;align-items:center;gap:9px;background:none;border:0;padding:0;text-align:left}.logo.back::before{content:"";flex:none;width:9px;height:9px;margin:0 -2px 0 2px;border-left:2.5px solid var(--ink);border-bottom:2.5px solid var(--ink);transform:rotate(45deg);opacity:.75}
+.logo b{display:grid;place-items:center;width:38px;height:38px;border-radius:12px;background:linear-gradient(145deg,var(--em),#e04e2a);font:800 13px Manrope;color:#fff;box-shadow:0 6px 18px #ff7a4555}
+.logo span{display:block;font:700 17px Fraunces,serif}.logo small{display:block;color:var(--mut);font-size:12px;margin-top:1px}
+.exchip{margin-left:auto;flex:none;height:34px;padding:0 9px;border-radius:999px;border:1px solid var(--line);background:var(--card);font-weight:800;font-size:12.5px;display:flex;align-items:center;gap:6px;margin-right:6px}.exchip span::after{content:"/3";font-weight:700;color:var(--mut)}.exchip+.langs{margin-left:0}.excard{display:flex;gap:12px;align-items:center;padding:12px;border:1px solid var(--line);border-radius:18px;margin-top:10px;background:var(--sh);text-align:left;width:100%}.excard.on{border-color:var(--em);box-shadow:0 0 0 2px #d65f2a22}.excard i{flex:none;width:56px;height:56px;border-radius:14px;background-size:cover;background-position:center;display:grid;place-items:center;font-style:normal;font-size:22px;background-color:#e6d9c1}.excard b{display:block;font-size:15px}.excard small{color:var(--mut);font-size:12.5px;line-height:1.35;display:block}.excard em{font-style:normal;font-weight:800;font-size:11px;background:var(--card2);padding:2px 8px;border-radius:99px;margin-left:6px;color:var(--mut)}
+.langs{margin-left:auto;display:flex;background:#0000000a;border:1px solid var(--line);border-radius:999px;padding:3px}
+.langs{margin-left:0;gap:1px;padding:2px}
+.langs button{border:0;background:none;padding:0;border-radius:50%;width:28px;height:28px;display:grid;place-items:center;cursor:pointer}
+.langs button i{display:block;width:20px;height:20px;border-radius:50%;overflow:hidden;box-shadow:0 0 0 1px #00000030;opacity:.7;transition:opacity .2s}
+.langs button i svg{display:block;width:100%;height:100%}
+.langs button.on{background:var(--ink)}.langs button.on i{opacity:1}
+@media(max-width:480px){.logo small{display:none}.logo.back::before{display:none}.logo{gap:7px;flex:none}.logo b{width:34px;height:34px;border-radius:11px;font-size:12px}.logo span{font-size:15px;white-space:nowrap}.top{gap:5px;padding-left:12px;padding-right:12px}.exchip{margin-right:0;padding:0 8px}.langs button{width:23px;height:23px}.langs button i{width:17px;height:17px}}
+main{flex:1;overflow-y:auto;overflow-x:hidden;scroll-behavior:smooth;padding-bottom:16px}
+.tab{display:none;animation:rise .5s cubic-bezier(.2,.8,.2,1)}.tab.on{display:block}
+@keyframes rise{from{opacity:0;transform:translateY(14px)}}
+.pad{padding:0 16px}
+.sec{margin:18px 16px 0}
+.sec h2{font-size:24px;margin-bottom:4px}.sub{color:var(--mut);font-size:14px;margin:0 0 12px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:16px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:0 18px;border-radius:14px;border:1px solid var(--line);background:var(--card2);font-weight:700;font-size:15px;text-decoration:none;color:var(--ink)}
+.btn.em{background:linear-gradient(135deg,var(--em),#e9572f);border-color:transparent;color:#fff;box-shadow:0 8px 24px #ff7a4540}
+.btn.wa{background:#25d366;border-color:transparent;color:#05310f}
+.btn.full{width:100%}
+.btn svg{width:18px;height:18px}
+.note{font-size:13px;color:var(--mut)}
+</style>
+
+<script src="i18n.js"></script>
+<div class="app" id="app">
+<header class="top">
+  <button class="brandlogo" id="logo" aria-label="Welcomi360 by RAXDEV"></button>
+  <button class="exchip" id="exChip" aria-label="Primer"><span>1</span></button><div class="langs" id="langs"></div>
+</header>
+
+<style>
+.viewer{--ink:#fbf5ea;--mut:#e0dacd;position:relative;height:min(58vh,440px);margin:0 12px;border-radius:26px;overflow:hidden;background:#0a1410;touch-action:none;user-select:none;-webkit-user-select:none;box-shadow:inset 0 0 0 1px #ffffff12}
+.viewer canvas{position:absolute;inset:0;width:100%;height:100%;display:block;cursor:grab}
+.viewer canvas:active{cursor:grabbing}
+.vfade{position:absolute;inset:0;background:#0a1410;opacity:0;pointer-events:none;transition:opacity .35s}
+.vfade.on{opacity:1}
+.vload{position:absolute;inset:0;display:grid;place-items:center;align-content:center;gap:10px;color:var(--mut);font-size:13px;pointer-events:none;transition:opacity .4s}
+.vload i{width:120px;height:3px;border-radius:3px;background:#ffffff14;overflow:hidden}.vload i b{display:block;height:100%;width:0;background:var(--em2);transition:width .1s}
+.hsl{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+.hs{position:absolute;left:0;top:0;pointer-events:auto;border:0;background:none;padding:0;width:0;height:0}
+.hs .dot{position:absolute;left:-17px;top:-17px;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:var(--c);box-shadow:0 0 0 3px #fff,0 6px 20px #0008;color:#fff}
+.hs .dot svg{width:16px;height:16px}
+.hs .dot::before,.hs .dot::after{content:"";position:absolute;inset:-3px;border-radius:50%;border:2px solid var(--c);animation:ping 2.2s ease-out infinite}
+.hs .dot::after{animation-delay:1.1s}
+@keyframes ping{to{transform:scale(2.3);opacity:0}}
+.hs .lbl{position:absolute;left:24px;top:-14px;white-space:nowrap;background:#0b1713d9;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border:1px solid #ffffff1f;padding:4px 10px;border-radius:999px;font-size:12.5px;font-weight:700;color:#fff;transition:opacity .2s}
+.hs.nav{--c:var(--nav)}.hs.info{--c:var(--info)}
+.hs.hl .dot{transform:scale(1.25);transition:transform .3s}
+.vbar{position:absolute;left:10px;right:10px;bottom:10px;display:flex;gap:8px;align-items:flex-end;pointer-events:none}
+.vbar>*{pointer-events:auto}
+.vbtn{width:44px;height:44px;border-radius:14px;border:1px solid #ffffff26;background:#0b1713b3;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);display:grid;place-items:center;color:#fff}
+.vbtn svg{width:20px;height:20px}
+.vtitle b{color:#fff}.vtitle small{color:#e8e2d4}.vtitle{margin-right:auto;background:#0b1713b3;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border:1px solid #ffffff26;border-radius:14px;padding:7px 12px;max-width:70%}
+.vtitle b{display:block;font:700 15px Fraunces,serif}.vtitle small{display:block;color:#d5dfd8;font-size:12px;line-height:1.35}
+.vhint{position:absolute;top:12px;left:50%;transform:translateX(-50%);background:#0b1713b3;backdrop-filter:blur(10px);border:1px solid #ffffff26;border-radius:999px;padding:6px 12px;font-size:12px;font-weight:700;display:flex;gap:6px;align-items:center;transition:opacity .5s;pointer-events:none;white-space:nowrap}
+.vhint svg{width:16px;height:16px;animation:sway 1.8s ease-in-out infinite}
+@keyframes sway{50%{transform:translateX(6px)}}
+.steps{display:flex;gap:6px;margin:12px 12px 0;overflow-x:auto;scrollbar-width:none}
+.steps button{flex:1 0 auto;display:flex;align-items:center;gap:8px;border:1px solid var(--line);background:var(--card);border-radius:14px;padding:8px 12px;font-size:13px;font-weight:700;color:var(--mut);min-height:44px}
+.steps button i{font-style:normal;display:grid;place-items:center;width:22px;height:22px;border-radius:50%;background:#00000012;font-size:12px}
+.steps button.on{color:var(--ink);border-color:var(--em)}.steps button.on i{background:var(--em);color:#fff}
+.steps button.done i{background:var(--info);color:#06210f}
+/* editor */
+.edx{position:absolute;left:50%;top:50%;width:34px;height:34px;margin:-17px 0 0 -17px;pointer-events:none;display:none}
+.edx::before,.edx::after{content:"";position:absolute;background:#ff3b6b;box-shadow:0 0 0 1px #0008}
+.edx::before{left:16px;top:0;width:2px;height:34px}.edx::after{top:16px;left:0;height:2px;width:34px}
+.edit .edx{display:block}
+.edpanel{position:absolute;top:10px;left:10px;right:10px;display:none;background:#0b1713e6;border:1px solid #ff3b6b;border-radius:14px;padding:10px;font:12px/1.45 ui-monospace,Menlo,monospace;color:#fff;pointer-events:auto}
+.edit .edpanel{display:block}.edit .vhint{display:none}
+.edpanel pre{margin:6px 0;white-space:pre-wrap;color:#ffd0dc;max-height:84px;overflow:auto}
+.edpanel button{border:0;border-radius:9px;background:#ff3b6b;color:#fff;font-weight:800;padding:7px 10px;font-size:12px}
+.edmark{position:absolute;width:14px;height:14px;margin:-7px 0 0 -7px;border-radius:50%;background:#ff3b6b;box-shadow:0 0 0 3px #fff;pointer-events:none}
+</style>
+
+<main id="main">
+<!-- TAB 1 · Prihod -->
+<section class="tab on" id="t-arrive">
+  <div class="sec" style="margin-top:4px"><h2 id="welcomeH">Dobrodošli</h2><p class="sub" id="welcomeP"></p></div>
+  <div class="viewer" id="v1"></div>
+  <div class="steps" id="steps"></div>
+
+  <style>
+  .codes{display:grid;gap:10px}
+  .code{display:flex;align-items:center;gap:12px;background:linear-gradient(135deg,#fffdf8,#f8ecd8);border:1px solid var(--line);border-radius:18px;padding:12px 12px 12px 16px}
+  .code small{display:block;color:var(--mut);font-size:12.5px;font-weight:600}
+  .code strong{display:block;font:800 26px/1.1 Manrope;letter-spacing:.08em;font-variant-numeric:tabular-nums}
+  .code .btn{margin-left:auto;min-height:44px;padding:0 14px;font-size:14px}
+  .copied{background:var(--info)!important;color:#06210f!important;border-color:transparent!important}
+  .times{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}
+  .times div{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:10px 14px}
+  .times small{color:var(--mut);font-size:12px;display:block}.times b{font-size:20px}
+  .precheck{display:flex;gap:14px;align-items:center;margin-top:12px;background:linear-gradient(135deg,#fdeadb,#f9d9bd);border-color:#efc2a0}
+  .precheck svg{flex:none;width:40px;height:40px;color:var(--em2)}
+  .precheck h3{font-size:17px}.precheck p{margin:2px 0 10px;color:#e8cdb9;font-size:13.5px}
+  </style>
+  <div class="sec"><h2 id="codesH"></h2><p class="sub" id="codesP"></p><div class="codes" id="codes"></div>
+    <div class="times"><div><small id="ciL"></small><b id="ciV"></b></div><div><small id="coL"></small><b id="coV"></b></div></div>
+    <div class="card precheck"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="4" y="3" width="16" height="18" rx="3"/><path d="M8 8h8M8 12h8M8 16h5"/></svg><div><h3 id="pcH"></h3><p id="pcP"></p><button class="btn em" id="pcBtn"></button></div></div>
+  </div>
+</section>
+
+<!-- TAB 2 · Apartma -->
+<section class="tab" id="t-home">
+  <div class="sec" style="margin-top:4px"><h2 id="homeH"></h2><p class="sub" id="homeP"></p></div>
+  <div class="viewer" id="v2"></div>
+  <style>
+  .devs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:12px 12px 0}
+  .dev{display:grid;justify-items:center;gap:6px;padding:12px 4px;border-radius:16px;border:1px solid var(--line);background:var(--card);font-size:12.5px;font-weight:700;text-align:center;min-height:76px}
+  .dev svg{width:24px;height:24px;color:var(--info)}
+  .dev:active{transform:scale(.96)}
+  .wifi{display:flex;gap:14px;align-items:center;background:radial-gradient(400px 160px at 0 0,#c9e7ec,transparent),var(--card)}
+  .wifi .ring{flex:none;width:58px;height:58px;border-radius:18px;display:grid;place-items:center;background:#3ddc8422;color:var(--info)}
+  .wifi .ring svg{width:30px;height:30px}
+  .wifi small{color:var(--mut);font-size:12px;display:block}.wifi b{display:block;font-size:16px;overflow-wrap:anywhere}
+  .wifi .btn{margin-top:8px;min-height:40px}
+  </style>
+  <div class="devs" id="devs"></div>
+  <div class="sec"><div class="card wifi"><div class="ring"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M2 8.8a15 15 0 0 1 20 0M5 12.5a10 10 0 0 1 14 0M8.5 16a5 5 0 0 1 7 0"/><circle cx="12" cy="19.5" r="1.2" fill="currentColor"/></svg></div>
+    <div><small id="wfN"></small><b id="wfS"></b><small id="wfP" style="margin-top:6px"></small><b id="wfV"></b><button class="btn em" id="wfBtn"></button></div></div></div>
+</section>
+
+<!-- TAB 3 · Ponudba -->
+<section class="tab" id="t-extra">
+  <style>
+  .offers{display:grid;gap:12px}
+  .offer{display:grid;grid-template-columns:96px minmax(0,1fr);gap:14px;align-items:center;padding:12px}
+  .offer .art{width:96px;height:96px;border-radius:16px;overflow:hidden}
+  .offer .art svg{width:100%;height:100%;display:block}
+  .offer h3{font-size:17px}.offer p{margin:3px 0 8px;color:var(--mut);font-size:13.5px;line-height:1.4}
+  .offer .row{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+  .price{font:800 20px Manrope;color:var(--em2);white-space:nowrap}
+  .offer .btn{min-height:40px;padding:0 14px;font-size:14px;margin-left:auto}
+  .earn{display:flex;align-items:center;gap:12px;margin-bottom:12px;background:linear-gradient(135deg,#ff7a451f,transparent);border-color:#ff7a4544}
+  .earn svg{flex:none;width:34px;height:34px;color:var(--em2)}.earn p{margin:0;font-size:13.5px}
+  </style>
+  <div class="sec"><h2 id="exH"></h2><p class="sub" id="exP"></p><div class="card earn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M3 17l6-6 4 4 8-8"/><path d="M15 7h6v6"/></svg><p id="exOwner"></p></div><div class="offers" id="offers"></div></div>
+</section>
+
+<!-- TAB 4 · Vodič -->
+<section class="tab" id="t-guide">
+  <style>
+  .cats{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;margin:0 -16px;padding:0 16px 2px}
+  .cats button{flex:none;border:1px solid var(--line);background:var(--card);border-radius:999px;padding:0 14px;min-height:40px;font-size:13.5px;font-weight:700;color:var(--mut)}
+  .cats button.on{background:var(--ink);color:var(--sh);border-color:transparent}
+  .places{display:grid;gap:12px;margin-top:12px}
+  .place{padding:0;overflow:hidden}
+  .place .ph{height:92px;position:relative}
+  .place .ph svg{width:100%;height:100%;display:block}
+  .place .ph em{position:absolute;right:10px;top:10px;font-style:normal;color:#fff;background:#0b1713cc;border-radius:999px;padding:3px 10px;font-size:12px;font-weight:700;white-space:nowrap}
+  .place .bd{padding:12px 14px 14px}
+  .place h3{font-size:18px}
+  .tip{display:flex;gap:10px;margin:8px 0 12px;font-size:14px;color:#3c4a50}
+  .tip i{flex:none;width:28px;height:28px;border-radius:50%;background:var(--em);display:grid;place-items:center;font:800 12px Manrope;color:#fff;font-style:normal}
+  .place .row{display:flex;gap:8px;flex-wrap:wrap}
+  .place .btn{min-height:42px;font-size:14px;flex:1}
+  .coupon{margin-top:10px;border:1.5px dashed var(--em2);border-radius:14px;padding:10px 12px;display:flex;gap:10px;align-items:center;background:#ff7a4512;font-size:13.5px}
+  .coupon b{color:var(--em2);font-size:15px;display:block}
+  .coupon .cd{margin-left:auto;font:800 14px ui-monospace,monospace;letter-spacing:.1em;background:#0000000f;padding:6px 10px;border-radius:9px;white-space:nowrap}
+  </style>
+  <div class="sec"><h2 id="gdH"></h2><p class="sub" id="gdP"></p><div class="cats" id="cats"></div><div class="places" id="places"></div></div>
+</section>
+
+<!-- TAB 5 · Odhod -->
+<section class="tab" id="t-leave">
+  <style>
+  .cd-card{display:flex;gap:16px;align-items:center;background:radial-gradient(500px 200px at 100% 0,#ff7a4530,transparent),var(--card)}
+  .cd-card svg{flex:none;width:86px;height:86px}
+  .cd-card small{color:var(--mut);font-size:12.5px;display:block}
+  .cd-card b{font:700 30px/1.05 Fraunces,serif;display:block;margin:2px 0}
+  .checks{display:grid;gap:8px;margin-top:12px}
+  .chk{display:flex;gap:12px;align-items:center;padding:12px 14px;border-radius:16px;border:1px solid var(--line);background:var(--card);cursor:pointer;min-height:56px}
+  .chk input{position:absolute;opacity:0;pointer-events:none}
+  .chk .bx{flex:none;width:26px;height:26px;border-radius:9px;border:2px solid var(--line);display:grid;place-items:center;transition:.2s}
+  .chk .bx svg{width:16px;height:16px;opacity:0;transform:scale(.4);transition:.25s cubic-bezier(.3,1.6,.5,1)}
+  .chk input:checked+.bx{background:var(--info);border-color:var(--info)}.chk input:checked+.bx svg{opacity:1;transform:none}
+  .chk input:checked~span{color:var(--mut);text-decoration:line-through}
+  .chk input:focus-visible+.bx{outline:2px solid var(--em2);outline-offset:2px}
+  .chk span{font-size:14.5px}
+  .chk a,.chk button.lnk{margin-left:auto;flex:none;font-size:12.5px;font-weight:800;color:var(--nav);background:none;border:0;padding:6px 0;text-decoration:none}
+  .rate{text-align:center;margin-top:12px;padding:22px 16px;background:radial-gradient(400px 200px at 50% 0,#ffb37d22,transparent),var(--card)}
+  .rate h3{font-size:22px}
+  .stars{display:flex;justify-content:center;gap:6px;margin:14px 0 4px}
+  .stars button{border:0;background:none;padding:4px;width:52px;height:52px}
+  .stars svg{width:44px;height:44px;fill:#0000000d;stroke:#00000030;stroke-width:1;transition:transform .25s cubic-bezier(.3,1.6,.5,1),fill .2s}
+  .stars button.on svg{fill:#ffc247;stroke:#ffc247;transform:scale(1.08)}
+  .stars button:hover svg{transform:scale(1.15)}
+  .revout{margin-top:14px;display:grid;gap:8px;text-align:left}
+  .revout textarea{width:100%;min-height:96px;border-radius:14px;border:1px solid var(--line);background:#fff;padding:12px;font-size:16px;resize:vertical}
+  </style>
+  <div class="sec"><h2 id="lvH"></h2><p class="sub" id="lvP"></p>
+    <div class="card cd-card"><svg viewBox="0 0 100 100" id="ring"></svg><div><small id="cdL"></small><b id="cdV"></b><small id="cdS"></small></div></div>
+    <div class="checks" id="checks"></div>
+    <div class="card rate"><h3 id="rtH"></h3><p class="note" id="rtP" style="margin:4px 0 0"></p><div class="stars" id="stars"></div><div id="revout"></div></div>
+  </div>
+</section>
+<p class="note" id="sample" style="text-align:center;margin:22px 16px 0"></p>
+<div id="raxB"></div>
+</main>
+
+<style>
+.tabs{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));padding:6px 8px calc(env(safe-area-inset-bottom) + 8px);background:#fffdf8f2;backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border-top:1px solid var(--line);position:relative;z-index:5}
+.tabs button{border:0;background:none;display:grid;justify-items:center;gap:3px;padding:7px 2px;font-size:11px;font-weight:700;color:var(--mut);border-radius:14px;min-height:54px;position:relative}
+.tabs svg{width:24px;height:24px;transition:transform .3s cubic-bezier(.3,1.6,.5,1)}
+.tabs button.on{color:var(--ink)}.tabs button.on svg{color:var(--em);transform:translateY(-2px) scale(1.08)}
+.tabs button.on::after{content:"";position:absolute;top:-6px;width:26px;height:3px;border-radius:3px;background:var(--em)}
+/* sheet */
+.scrim{position:absolute;inset:0;background:#0009;opacity:0;pointer-events:none;transition:opacity .3s;z-index:20}
+.scrim.on{opacity:1;pointer-events:auto}
+.sheet{position:absolute;left:0;right:0;bottom:0;max-height:88%;overflow-y:auto;background:var(--card);border-radius:28px 28px 0 0;border-top:1px solid var(--line);padding:10px 18px calc(env(safe-area-inset-bottom) + 20px);transform:translateY(105%);transition:transform .42s cubic-bezier(.2,.9,.2,1);z-index:21}
+.sheet.on{transform:none}
+.grab{width:44px;height:5px;border-radius:5px;background:#0000002a;margin:0 auto 12px}
+.sheet h3{font-size:23px;margin-bottom:6px}
+.sheet .x{position:absolute;right:12px;top:10px;width:44px;height:44px;border-radius:50%;border:0;background:#0000000d;display:grid;place-items:center}
+.sheet ol{margin:12px 0;padding:0;list-style:none;counter-reset:s;display:grid;gap:10px}
+.sheet ol li{counter-increment:s;display:flex;gap:12px;font-size:15px}
+.sheet ol li::before{content:counter(s);flex:none;width:28px;height:28px;border-radius:50%;background:var(--info);color:#06210f;font-weight:800;display:grid;place-items:center;font-size:13px}
+.sheet .pro{display:flex;gap:10px;background:#ff7a4518;border:1px solid #ff7a4540;border-radius:14px;padding:10px 12px;font-size:14px;margin-top:4px}
+.fld{display:grid;gap:5px;margin-top:10px}.fld label{font-size:13px;font-weight:700;color:var(--mut)}
+.fld input,.fld select,.fld textarea{width:100%;min-height:46px;border-radius:12px;border:1px solid var(--line);background:#fff;padding:10px 12px;font-size:16px}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.msg{margin-top:12px;background:#fff;border:1px dashed var(--line);border-radius:14px;padding:12px;font-size:13.5px;white-space:pre-wrap;color:var(--ink)}
+.acts{display:grid;gap:8px;margin-top:12px}
+.guest{border:1px solid var(--line);border-radius:16px;padding:4px 12px 12px;margin-top:10px}
+.guest h4{margin:8px 0 0;font-size:14px;color:var(--em2)}
+.toast{position:absolute;left:50%;bottom:92px;transform:translate(-50%,20px);background:var(--ink);color:var(--sh);font-weight:800;font-size:14px;padding:10px 16px;border-radius:999px;opacity:0;transition:.3s;z-index:30;pointer-events:none;white-space:nowrap}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+/* intro */
+.intro{position:absolute;inset:0;z-index:40;display:grid;align-content:end;padding:28px 24px calc(env(safe-area-inset-bottom) + 34px);background:#cfe6ea;transition:opacity .8s,visibility .8s}.intro::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,#07202800 0,#07202800 38%,#072028b8 68%,#072028ee 100%);pointer-events:none}.intro canvas{opacity:0;transition:opacity 1s}.intro canvas.ready{opacity:1}
+.intro.off{opacity:0;visibility:hidden}
+.intro canvas{position:absolute;inset:0;width:100%;height:100%;z-index:-1}
+.intro small{color:var(--em2);font-weight:800;font-size:13px}
+.intro h1{font-size:clamp(38px,11vw,52px);margin:6px 0 10px}
+.intro p{color:#d6e0d9;margin:0 0 22px;max-width:34ch}
+.intro .who{display:flex;gap:12px;align-items:center;margin-bottom:22px}
+.intro h1,.intro .who b{color:#fff}.intro .av{width:48px;height:48px;border-radius:50%;background:linear-gradient(135deg,var(--em2),var(--em));display:grid;place-items:center;font:700 20px Fraunces,serif;color:#fff;box-shadow:0 0 0 3px #0b1713,0 0 0 5px var(--em)}
+.intro .who b{display:block}.intro .who span{color:var(--mut);font-size:13px}
+.vpick{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:0 0 14px}
+.vpick button{position:relative;border:1.5px solid #ffffff2e;background:#ffffff12;border-radius:16px;padding:5px 5px 8px;color:#fff;text-align:left;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);transition:border-color .2s,transform .2s}
+.vpick button.on{border-color:var(--em2);background:#d65f2a33;transform:translateY(-2px)}
+.vpick i{display:grid;place-items:center;aspect-ratio:16/10;border-radius:11px;background:#ffffff1c center/cover;font-style:normal;font-size:22px;margin-bottom:6px}
+.vpick b{display:block;font-size:12.5px;line-height:1.2;padding:0 3px}.vpick small{display:block;font-size:10.5px;color:#c9d6d1;line-height:1.25;padding:0 3px;margin-top:2px}
+.vpick .k{position:absolute;top:9px;left:9px;width:20px;height:20px;border-radius:50%;background:#072028cc;font:800 11px/20px Manrope;text-align:center}
+.vpick button.on .k{background:var(--em)}
+.vpick-l{color:#c9d6d1;font-size:12px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;margin:0 0 8px}
+.upl{display:grid;place-items:center;gap:6px;border:2px dashed var(--line);border-radius:18px;padding:22px 14px;margin-top:12px;text-align:center;background:var(--card);cursor:pointer}
+.upl b{font-size:15.5px}.upl small{color:var(--mut);font-size:12.5px}
+.upl input{display:none}
+.intro .wl{animation:rise .9s 2.6s both}.intro .wl2{animation:rise .9s 2.9s both}.intro .wl3{animation:rise .9s 3.2s both}
+#fx{position:absolute;inset:0;pointer-events:none;z-index:50}
+</style>
+<nav class="tabs" id="tabs"></nav>
+<div class="scrim" id="scrim"></div>
+<div class="sheet" id="sheet" role="dialog" aria-modal="true"><div class="grab"></div><button class="x" id="sx" aria-label="×"><svg width="18" height="18" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.4" fill="none"><path d="M6 6l12 12M18 6L6 18"/></svg></button><div id="sb"></div></div>
+<div class="toast" id="toast"></div>
+<div class="intro" id="intro"><canvas id="introCv"></canvas>
+  <div class="wl"><small id="inK"></small><h1 id="inH"></h1><p id="inP"></p></div>
+  <div class="who wl2"><div class="av" id="inAv">M</div><div><b id="inHost"></b><span id="inRole"></span></div></div>
+  <div class="wl3"><div class="vpick-l" id="inPickL"></div><div class="vpick" id="inPick"></div></div>
+  <button class="btn em full wl3" id="inGo" style="min-height:54px;font-size:16px"></button>
+</div>
+<canvas id="fx"></canvas>
+</div>
+
+<!-- ======================================================================
+     config.js — vse podatke za stranko urejaš SAMO tukaj.
+     V produkciji je ta blok ločena datoteka: <script src="config.js">
+     ====================================================================== -->
+<script id="config">
+window.CONFIG = {
+  property: { name: "Vila Maestral", place: "Dalmacija", unit: "Apartma Lavanda", host: "Maja", guest: "Novak",
+    whatsapp: "385911234567", email: "info@vila-maestral.example", checkIn: "15:00", checkOut: "10:00", nightsLeft: 2 },
+  codes: [
+    { label: {sl:"Glavni vhod",en:"Main entrance",de:"Haupteingang",it:"Ingresso principale"}, code: "4821#" },
+    { label: {sl:"Sef za ključe",en:"Key safe",de:"Schlüsselsafe",it:"Cassetta chiavi"}, code: "0907" },
+    { label: {sl:"Apartma Lavanda",en:"Apartment Lavanda",de:"Apartment Lavanda",it:"Appartamento Lavanda"}, code: "1357" }
+  ],
+  wifi: { ssid: "VilaMaestral_Guest", pass: "Maestral2026!" },
+  payLink: "https://buy.stripe.com/test_demo_welcomi360",
+  orderMode: "both",
+  reviews: { google: "https://www.google.com/maps", booking: "https://www.booking.com", airbnb: "https://www.airbnb.com" },
+
+  // 360° prizori: img = polna ločljivost, lq = majhna predogledna slika (naloži se najprej).
+  // Primer 1 (Vila Maestral) je v celoti izrisan v 3D – brez kamere. Pri pravih posnetkih Insta360 X4 samo zamenjate poti.
+  arrival: ["parking", "vhod", "hodnik"],
+  scenes: {
+    parking: { img:"assets/parking.jpg", lq:"assets/parking_lq.jpg", yaw: -8, pitch: -2,
+      title: {sl:"Parkirišče",en:"Parking",de:"Parkplatz",it:"Parcheggio"},
+      hint: {sl:"Parkirajte na mesto P2 pred hišo.",en:"Park in spot P2 in front of the house.",de:"Parken Sie auf Platz P2 vor dem Haus.",it:"Parcheggiate al posto P2 davanti alla casa."},
+      hotspots: [
+        { type:"nav", yaw:16.9, pitch:-2.4, to:"vhod", title:{sl:"Proti vhodu",en:"To the entrance",de:"Zum Eingang",it:"Verso l'ingresso"} },
+        { type:"info", yaw:81, pitch:-3.5, title:{sl:"Vaše mesto P2",en:"Your spot P2",de:"Ihr Platz P2",it:"Il vostro posto P2"},
+          text:{sl:"Mesto P2 je rezervirano za vas, takoj ob kamnitem zidu. Polnilnica za EV je ob vhodu na dvorišče (Type 2, brezplačno).",en:"Spot P2 is reserved for you, right by the stone wall. The EV charger is at the courtyard gate (Type 2, free).",de:"Platz P2 ist für Sie reserviert, direkt an der Steinmauer. Die E-Ladesäule steht am Hoftor (Typ 2, gratis).",it:"Il posto P2 è riservato a voi, accanto al muro in pietra. La colonnina EV è al cancello del cortile (Type 2, gratis)."} },
+        { type:"info", id:"bins", yaw:62.3, pitch:-2.6, title:{sl:"Zabojniki za smeti",en:"Rubbish bins",de:"Mülltonnen",it:"Bidoni rifiuti"},
+          text:{sl:"Rumen: embalaža · Moder: papir · Rjav: bio · Siv: ostalo. Steklo odnesite v zabojnik na koncu ulice.",en:"Yellow: packaging · Blue: paper · Brown: organic · Grey: other. Glass goes to the bin at the end of the street.",de:"Gelb: Verpackung · Blau: Papier · Braun: Bio · Grau: Rest. Glas in den Container am Straßenende.",it:"Giallo: imballaggi · Blu: carta · Marrone: organico · Grigio: resto. Il vetro va nel cassonetto in fondo alla strada."} }
+      ] },
+    vhod: { img:"assets/vhod.jpg", lq:"assets/vhod_lq.jpg", yaw: 0, pitch: -2,
+      title: {sl:"Glavni vhod",en:"Main entrance",de:"Haupteingang",it:"Ingresso"},
+      hint: {sl:"Sef za ključe je desno od vrat.",en:"The key safe is right of the door.",de:"Der Schlüsselsafe ist rechts neben der Tür.",it:"La cassetta chiavi è a destra della porta."},
+      hotspots: [
+        { type:"info", yaw:19.1, pitch:-3.2, code:1, title:{sl:"Sef za ključe",en:"Key safe",de:"Schlüsselsafe",it:"Cassetta chiavi"},
+          text:{sl:"Odprite pokrovček, vtipkajte kodo in pritisnite gumb OPEN. Ključ po uporabi vrnite in premešajte številke.",en:"Lift the cover, enter the code and press OPEN. Return the key afterwards and scramble the digits.",de:"Deckel öffnen, Code eingeben und OPEN drücken. Schlüssel zurücklegen und Zahlen verstellen.",it:"Sollevate il coperchio, digitate il codice e premete OPEN. Rimettete la chiave e mescolate le cifre."} },
+        { type:"nav", yaw:0, pitch:-7.8, to:"hodnik", title:{sl:"Vstop v hišo",en:"Go inside",de:"Eintreten",it:"Entrate"} },
+        { type:"nav", yaw:-163, pitch:-13, to:"parking", title:{sl:"Nazaj na parkirišče",en:"Back to parking",de:"Zurück zum Parkplatz",it:"Torna al parcheggio"} }
+      ] },
+    hodnik: { img:"assets/hodnik.jpg", lq:"assets/hodnik_lq.jpg", yaw: 0, pitch: -2,
+      title: {sl:"Hodnik",en:"Hallway",de:"Flur",it:"Corridoio"},
+      hint: {sl:"Vaš apartma je prva vrata na levi.",en:"Your apartment is the first door on the left.",de:"Ihr Apartment ist die erste Tür links.",it:"Il vostro appartamento è la prima porta a sinistra."},
+      hotspots: [
+        { type:"info", yaw:-31.9, pitch:-9.6, code:2, title:{sl:"Pametna ključavnica",en:"Smart lock",de:"Smart Lock",it:"Serratura smart"},
+          text:{sl:"Dotaknite se tipkovnice, da zasveti. Vtipkajte kodo in pritisnite ✓. Vrata se zaklenejo sama po 30 sekundah.",en:"Touch the keypad to wake it. Enter the code and press ✓. The door locks itself after 30 seconds.",de:"Tastenfeld berühren. Code eingeben und ✓ drücken. Die Tür verriegelt nach 30 Sekunden selbst.",it:"Toccate la tastiera per attivarla. Digitate il codice e premete ✓. La porta si richiude da sola dopo 30 secondi."} },
+        { type:"nav", yaw:-47, pitch:-2, to:"@home", title:{sl:"Vstopite v apartma",en:"Enter the apartment",de:"Apartment betreten",it:"Entrate nell'appartamento"} },
+        { type:"nav", yaw:180, pitch:-20, to:"vhod", title:{sl:"Nazaj",en:"Back",de:"Zurück",it:"Indietro"} }
+      ] },
+    apartma: { img:"assets/apartma.jpg", lq:"assets/apartma_lq.jpg", yaw: 20, pitch: -2,
+      title: {sl:"Dnevni prostor",en:"Living area",de:"Wohnbereich",it:"Soggiorno"},
+      hint: {sl:"Tapnite zelene točke na napravah.",en:"Tap the green dots on the appliances.",de:"Tippen Sie auf die grünen Punkte.",it:"Toccate i punti verdi sugli apparecchi."},
+      hotspots: [
+        { type:"info", id:"ac", icon:"ac", yaw:-169.1, pitch:15.8, title:{sl:"Klima",en:"Air con",de:"Klima",it:"Clima"},
+          steps:{sl:["Daljinec je v predalu pod TV.","Pritisnite ON, nato MODE: ☀ ogrevanje ali ❄ hlajenje.","Nastavite 22 °C – najbolj udobno in varčno."],en:["The remote is in the drawer under the TV.","Press ON, then MODE: ☀ heat or ❄ cool.","Set 22 °C – the most comfortable and efficient."],de:["Die Fernbedienung liegt in der Schublade unter dem TV.","ON drücken, dann MODE: ☀ Heizen oder ❄ Kühlen.","22 °C einstellen – am angenehmsten und sparsamsten."],it:["Il telecomando è nel cassetto sotto la TV.","Premete ON, poi MODE: ☀ caldo o ❄ freddo.","Impostate 22 °C – il più confortevole ed efficiente."]},
+          pro:{sl:"Ko odprete okno, se klima samodejno ustavi.",en:"The AC pauses automatically when a window is open.",de:"Bei offenem Fenster pausiert die Klima automatisch.",it:"Il clima si ferma da solo quando la finestra è aperta."} },
+        { type:"info", id:"hob", icon:"hob", yaw:45, pitch:-11, title:{sl:"Indukcija & pečica",en:"Hob & oven",de:"Kochfeld & Ofen",it:"Piano & forno"},
+          steps:{sl:["Pritisnite ⏻ za vklop.","Otroško zaščito odklenete tako, da 3 sekunde držite ključek 🔒.","Izberite kuhališče in nastavite moč z + / –."],en:["Press ⏻ to switch on.","Unlock child lock by holding the 🔒 key for 3 seconds.","Pick a zone and set the power with + / –."],de:["⏻ drücken zum Einschalten.","Kindersicherung: 🔒 3 Sekunden gedrückt halten.","Kochzone wählen, Stufe mit + / – einstellen."],it:["Premete ⏻ per accendere.","Sblocco sicurezza bambini: tenete premuto 🔒 per 3 secondi.","Scegliete la zona e regolate con + / –."]},
+          pro:{sl:"Uporabljajte samo posodo z magnetnim dnom – je v omari levo.",en:"Use only pans with a magnetic base – they're in the left cupboard.",de:"Nur Töpfe mit Magnetboden – im linken Schrank.",it:"Usate solo pentole con fondo magnetico – nell'armadietto a sinistra."} },
+        { type:"info", id:"coffee", icon:"coffee", yaw:33, pitch:-3, title:{sl:"Kavomat",en:"Coffee",de:"Kaffee",it:"Caffè"},
+          steps:{sl:["Kapsule so v predalu pod aparatom (prvih 10 je gratis).","Dvignite ročico, vstavite kapsulo, zaprite.","Mali gumb = espresso, veliki = lungo."],en:["Capsules are in the drawer below (first 10 are free).","Lift the lever, insert a capsule, close.","Small button = espresso, large = lungo."],de:["Kapseln in der Schublade darunter (die ersten 10 gratis).","Hebel hoch, Kapsel einlegen, schließen.","Kleine Taste = Espresso, große = Lungo."],it:["Le capsule sono nel cassetto sotto (le prime 10 gratis).","Alzate la leva, inserite la capsula, chiudete.","Tasto piccolo = espresso, grande = lungo."]} },
+        { type:"info", id:"dish", icon:"dish", yaw:41, pitch:-20, title:{sl:"Pomivalni stroj",en:"Dishwasher",de:"Spülmaschine",it:"Lavastoviglie"},
+          steps:{sl:["Tablete so pod koritom.","Tableto vstavite v predalček na vratih.","Pritisnite ECO in nato START."],en:["Tablets are under the sink.","Put one in the door compartment.","Press ECO, then START."],de:["Tabs liegen unter der Spüle.","Tab in das Fach an der Tür legen.","ECO drücken, dann START."],it:["Le pastiglie sono sotto il lavello.","Mettetene una nello sportellino.","Premete ECO e poi START."]} },
+        { type:"info", id:"tv", icon:"tv", yaw:-171, pitch:-4, title:{sl:"TV & Netflix",en:"TV & Netflix",de:"TV & Netflix",it:"TV & Netflix"},
+          steps:{sl:["Vklopite s črnim daljincem.","Za Netflix pritisnite rdečo tipko N.","Ob odhodu se odjavite: Profil → Odjava."],en:["Switch on with the black remote.","Press the red N button for Netflix.","Sign out when leaving: Profile → Sign out."],de:["Mit der schwarzen Fernbedienung einschalten.","Rote N-Taste für Netflix.","Bei Abreise abmelden: Profil → Abmelden."],it:["Accendete con il telecomando nero.","Tasto rosso N per Netflix.","Alla partenza: Profilo → Esci."]},
+          pro:{sl:"HDMI 2 je za vaš prenosnik – kabel je v predalu.",en:"HDMI 2 is for your laptop – the cable is in the drawer.",de:"HDMI 2 ist für Ihren Laptop – Kabel in der Schublade.",it:"HDMI 2 è per il vostro portatile – il cavo è nel cassetto."} },
+        { type:"info", id:"wifi", icon:"wifi", yaw:-135, pitch:-6.7, title:{sl:"Wi-Fi",en:"Wi-Fi",de:"WLAN",it:"Wi-Fi"}, wifi:true },
+        { type:"nav", yaw:-4.3, pitch:-3, to:"terasa", title:{sl:"Na teraso",en:"To the terrace",de:"Zur Terrasse",it:"In terrazza"} },
+        { type:"nav", yaw:86, pitch:-9, to:"hodnik", title:{sl:"Hodnik",en:"Hallway",de:"Flur",it:"Corridoio"} }
+      ] },
+    terasa: { img:"assets/terasa.jpg", lq:"assets/terasa_lq.jpg", yaw: 0, pitch: 0,
+      title: {sl:"Terasa z razgledom",en:"Sea-view terrace",de:"Terrasse mit Meerblick",it:"Terrazza vista mare"},
+      hint: {sl:"Zajtrk pod brajdo, večer ob zahodu sonca.",en:"Breakfast under the pergola, evenings at sunset.",de:"Frühstück unter der Pergola, abends zum Sonnenuntergang.",it:"Colazione sotto il pergolato, la sera al tramonto."},
+      hotspots: [
+        { type:"info", id:"sea", icon:"sun", yaw:0, pitch:-1, title:{sl:"Pogled na morje",en:"Sea view",de:"Meerblick",it:"Vista sul mare"},
+          steps:{sl:["Terasa gleda proti zahodu – sonce zaide okrog 17:00 pozimi, 20:30 poleti.","Zložljive ležalnike najdete v omari ob vhodu.","Prosimo, po 22:00 govorite tiho – sosedje spijo."],en:["The terrace faces west – sunset is around 17:00 in winter, 20:30 in summer.","Folding loungers are in the cupboard by the entrance.","Please keep voices low after 22:00 – the neighbours are asleep."],de:["Die Terrasse blickt nach Westen – Sonnenuntergang im Winter ca. 17:00, im Sommer 20:30.","Klappliegen finden Sie im Schrank am Eingang.","Bitte nach 22:00 leise sein – die Nachbarn schlafen."],it:["La terrazza guarda a ovest – tramonto alle 17:00 d'inverno, alle 20:30 d'estate.","I lettini pieghevoli sono nell'armadio all'ingresso.","Dopo le 22:00 parlate a bassa voce – i vicini dormono."]},
+          pro:{sl:"Če je veter (maestral), zaprite senčnike.",en:"If the maestral wind blows, close the shades.",de:"Bei Maestral-Wind die Schirme schließen.",it:"Se soffia il maestrale, chiudete gli ombrelloni."} },
+        { type:"info", id:"lounge", icon:"sun", yaw:74.5, pitch:-24, title:{sl:"Ležalnika",en:"Sun loungers",de:"Sonnenliegen",it:"Lettini"},
+          text:{sl:"Brisače za plažo so v omari pod stopnicami. Po uporabi jih odložite v košaro.",en:"Beach towels are in the cupboard under the stairs. Put them in the basket after use.",de:"Strandtücher im Schrank unter der Treppe. Danach in den Korb legen.",it:"Gli asciugamani da spiaggia sono nell'armadio sotto le scale. Dopo l'uso, nel cesto."} },
+        { type:"nav", yaw:-116, pitch:-3, to:"apartma", title:{sl:"Nazaj v apartma",en:"Back inside",de:"Zurück hinein",it:"Torna dentro"} }
+      ] }
+  },
+
+  // ===== Primer 3 – RESNIČNE 360° FOTOGRAFIJE =====
+  // Sem vpišite prave posnetke (Insta360 X4 → equirectangular JPG 4096x2048 + _lq 1024x512, mapa assets/real/).
+  // Če je seznam prazen, lahko gost/stranka v aplikaciji izbere svoje panorame (ostanejo samo v brskalniku).
+  // Hotspote postavite z ?edit=true. Brez hotspotov aplikacija sama doda puščici Naprej/Nazaj.
+  // Primer vnosa:
+  // { id:"r_vhod", img:"assets/real/vhod.jpg", lq:"assets/real/vhod_lq.jpg", yaw:0, pitch:0,
+  //   title:{sl:"Vhod",en:"Entrance",de:"Eingang",it:"Ingresso"}, hint:{sl:"Sef je desno od vrat."}, hotspots:[] },
+  real: [],
+  realHome: null, // id prizora, ki se prikaže v zavihku Apartma (privzeto zadnji)
+
+  upsell: [
+    { id:"late", art:"moon", price:25, title:{sl:"Pozni odhod do 13:00",en:"Late check-out until 13:00",de:"Später Check-out bis 13:00",it:"Check-out tardivo fino alle 13:00"}, text:{sl:"Brez naglice. Še en zajtrk na terasi.",en:"No rush. One more breakfast on the terrace.",de:"Ohne Eile. Noch ein Frühstück auf der Terrasse.",it:"Senza fretta. Un'altra colazione in terrazza."} },
+    { id:"early", art:"sun", price:25, title:{sl:"Zgodnji prihod od 12:00",en:"Early check-in from 12:00",de:"Früher Check-in ab 12:00",it:"Check-in anticipato dalle 12:00"}, text:{sl:"Odložite prtljago in začnite dopust prej.",en:"Drop your bags and start the holiday sooner.",de:"Gepäck abstellen und früher Urlaub machen.",it:"Lasciate i bagagli e iniziate prima la vacanza."} },
+    { id:"breakfast", art:"basket", price:35, title:{sl:"Košarica lokalnega zajtrka",en:"Local breakfast basket",de:"Regionaler Frühstückskorb",it:"Cestino colazione locale"}, text:{sl:"Dalmatinski pršut, sir, med, domač kruh, jajca – pred vrata ob 8:00.",en:"Dalmatian prosciutto, cheese, honey, homemade bread, eggs – at your door at 8:00.",de:"Dalmatiner Schinken, Käse, Honig, Brot, Eier – um 8:00 vor der Tür.",it:"Prosciutto dalmata, formaggio, miele, pane, uova – alla porta alle 8:00."} },
+    { id:"sauna", art:"sauna", price:60, title:{sl:"Večerja na terasi",en:"Dinner on the terrace",de:"Abendessen auf der Terrasse",it:"Cena in terrazza"}, text:{sl:"Lokalni kuhar pripravi ribe na žaru. Miza, sveče, vino.",en:"A local chef grills fresh fish. Table, candles, wine.",de:"Ein lokaler Koch grillt frischen Fisch. Tisch, Kerzen, Wein.",it:"Uno chef locale griglia pesce fresco. Tavolo, candele, vino."} },
+    { id:"ebike", art:"bike", price:45, title:{sl:"Kajak ali SUP (dan)",en:"Kayak or SUP (day)",de:"Kajak oder SUP (Tag)",it:"Kayak o SUP (giorno)"}, text:{sl:"Do skritih zalivov pod hišo. Jopič in vodoodporna torba sta priložena.",en:"Paddle to the hidden coves below the house. Life vest and dry bag included.",de:"Zu den versteckten Buchten unterm Haus. Weste und Packsack inklusive.",it:"Alle calette nascoste sotto casa. Giubbotto e sacca stagna inclusi."} }
+  ],
+
+  guideCats: [
+    { id:"food", t:{sl:"Kje dobro jesti",en:"Where to eat",de:"Gut essen",it:"Dove mangiare"} },
+    { id:"hidden", t:{sl:"Skriti kotički",en:"Hidden gems",de:"Geheimtipps",it:"Angoli nascosti"} },
+    { id:"shop", t:{sl:"Trgovina & lekarna",en:"Shop & pharmacy",de:"Laden & Apotheke",it:"Negozi & farmacia"} },
+    { id:"act", t:{sl:"Aktivnosti",en:"Activities",de:"Aktivitäten",it:"Attività"} }
+  ],
+  guide: [
+    { cat:"food", art:"food", name:"Konoba Pod Murvom", km:"1,1 km", lat:43.5809, lng:15.9201,
+      tip:{sl:"Naročite pašticadu ali ribe na žaru. Rezervirajte mizo na terasi.",en:"Order the pašticada or grilled fish. Book a terrace table.",de:"Bestellen Sie Pašticada oder Grillfisch. Terrassentisch reservieren.",it:"Ordinate la pašticada o il pesce alla griglia. Prenotate un tavolo in terrazza."},
+      coupon:{t:{sl:"Brezplačen aperitiv",en:"Free aperitif",de:"Gratis Aperitif",it:"Aperitivo gratis"},code:"MAESTRAL-APE"} },
+    { cat:"food", art:"pizza", name:"Pizzeria Burin", km:"2,6 km", lat:43.5855, lng:15.9302,
+      tip:{sl:"Pica iz krušne peči. Po sončnem zahodu je gneča – pridite ob 18:30.",en:"Wood-fired pizza. It gets busy after sunset – come at 18:30.",de:"Holzofenpizza. Nach Sonnenuntergang voll – kommen Sie um 18:30.",it:"Pizza al forno a legna. Dopo il tramonto c'è folla – venite alle 18:30."},
+      coupon:{t:{sl:"10 % popusta",en:"10% off",de:"10 % Rabatt",it:"10% di sconto"},code:"MAESTRAL10"} },
+    { cat:"hidden", art:"lake", name:"Uvala Mala Luka", km:"0,8 km", lat:43.5791, lng:15.9172,
+      tip:{sl:"Peščena uvala 10 minut peš. Pridite pred 9:00 in imate morje zase.",en:"Pebble cove, 10 minutes on foot. Come before 9:00 and have the sea to yourself.",de:"Kiesbucht, 10 Minuten zu Fuß. Vor 9:00 gehört das Meer Ihnen.",it:"Caletta di ciottoli a 10 minuti a piedi. Prima delle 9:00 il mare è tutto vostro."} },
+    { cat:"hidden", art:"lake", name:"Razgledna točka Vidikovac", km:"2,3 km", lat:43.5902, lng:15.915,
+      tip:{sl:"20 minut hoje po kamniti poti. Vzemite vodo in kapo.",en:"20-minute walk on a stone path. Bring water and a hat.",de:"20 Minuten Fußweg auf Steinpfad. Wasser und Hut mitnehmen.",it:"20 minuti a piedi su sentiero di pietra. Portate acqua e cappello."} },
+    { cat:"shop", art:"shop", name:"Trgovina in pekarna Dalmatinka", km:"0,9 km", lat:43.5782, lng:15.923,
+      tip:{sl:"Odprto vsak dan 6–21. Sveži burek in kruh od 6:30. Lekarna je poleg.",en:"Open daily 6–21. Fresh burek and bread from 6:30. Pharmacy next door.",de:"Täglich 6–21 geöffnet. Frisches Burek und Brot ab 6:30. Apotheke nebenan.",it:"Aperto ogni giorno 6–21. Burek e pane freschi dalle 6:30. Farmacia accanto."} },
+    { cat:"act", art:"mtn", name:"Izlet z ladjico po otokih", km:"3,0 km", lat:43.574, lng:15.94,
+      tip:{sl:"Odhod ob 9:30 iz marine. Kupite karto na spletu in prihranite 10 %.",en:"Departs 9:30 from the marina. Buy online and save 10%.",de:"Abfahrt 9:30 ab Marina. Online kaufen spart 10 %.",it:"Partenza alle 9:30 dalla marina. Comprate online e risparmiate il 10%."},
+      coupon:{t:{sl:"Brezplačna pijača na ladji",en:"Free drink on board",de:"Gratis Getränk an Bord",it:"Bevanda gratis a bordo"},code:"MAESTRAL-BOAT"} }
+  ],
+
+  checklist: [
+    { t:{sl:"Ugasnite klimo in luči",en:"Switch off the AC and lights",de:"Klima und Licht ausschalten",it:"Spegnete clima e luci"} },
+    { t:{sl:"Posodo pustite v pomivalnem stroju in ga vklopite",en:"Leave dishes in the dishwasher and start it",de:"Geschirr in die Spülmaschine und starten",it:"Lasciate i piatti in lavastoviglie e avviatela"} },
+    { t:{sl:"Smeti odnesite v zabojnike",en:"Take the rubbish to the bins",de:"Müll in die Tonnen bringen",it:"Portate i rifiuti ai bidoni"}, link:"bins" },
+    { t:{sl:"Zaprite okna in teraso",en:"Close windows and terrace door",de:"Fenster und Terrassentür schließen",it:"Chiudete finestre e terrazza"} },
+    { t:{sl:"Ključ vrnite v sef in premešajte kodo",en:"Return the key to the safe and scramble the code",de:"Schlüssel in den Safe, Code verstellen",it:"Rimettete la chiave e mescolate il codice"} }
+  ],
+
+  ui: {
+    sl:{tabs:["Prihod","Apartma","Ponudba","Vodič","Odhod"],introK:"Vaša digitalna recepcija",introH:"Dobrodošli, družina {guest}",introP:"Vse za brezskrben oddih v {name}: pot do vrat, kode, navodila in najboljši lokalni nasveti – v vašem žepu.",host:"Vaša gostiteljica",go:"Odkleni dobrodošlico",welcomeH:"Pot do vaših vrat",welcomeP:"Povlecite s prstom in sledite modrim točkam.",drag:"Povlecite za razgled",codesH:"Vaše kode",codesP:"En dotik in koda je kopirana.",copy:"Kopiraj",copied:"Kopirano",ci:"Prihod od",co:"Odhod do",pcH:"Prijava gostov pred prihodom",pcP:"Izpolnite v 1 minuti – ob prihodu nič čakanja.",pcBtn:"Izpolni prijavo",homeH:"Vaš apartma",homeP:"Tapnite napravo in takoj veste, kako deluje.",wfN:"Omrežje",wfP:"Geslo",wfBtn:"Kopiraj geslo",exH:"Polepšajte si bivanje",exP:"Izberite in naročite v 10 sekundah.",exOwner:"Za lastnika: vsako naročilo pride neposredno na WhatsApp – brez provizij.",order:"Naroči",gdH:"Majin skrivni vodič",gdP:"Mesta, kamor gremo tudi sami.",navi:"Navigacija",coupon:"Kupon za goste",lvH:"Do naslednjič",lvP:"Kratek seznam pred odhodom.",cdL:"Odhod čez",cdS:"do {co}",days:"dni",h:"h",min:"min",show360:"Pokaži 360°",rtH:"Kako ste bili zadovoljni?",rtP:"Vaše mnenje nam ogromno pomeni.",th5:"Hvala, to nam polepša dan!",th5p:"Bi to delili z drugimi popotniki? Traja 30 sekund.",low:"Žal nam je, da ni bilo popolno.",lowp:"Povejte nam neposredno, kaj lahko izboljšamo – Maja vam odgovori osebno.",lowPh:"Kaj bi lahko bilo boljše?",send:"Pošlji",wa:"Pošlji na WhatsApp",mail:"Pošlji po e-pošti",copyMsg:"Kopiraj sporočilo",pay:"Plačaj zdaj",unit:"Apartma",time:"Želena ura",date:"Datum",noteF:"Opomba (neobvezno)",preview:"Sporočilo lastniku",guestN:"Gost",fn:"Ime",ln:"Priimek",bd:"Datum rojstva",doc:"Št. dokumenta",cit:"Državljanstvo",add:"+ Dodaj gosta",privacy:"Podatki se ne shranjujejo v aplikaciji – pošljete jih neposredno gostiteljici.",step:"Korak",orderMsg:"Pozdravljeni, gost iz {unit} naroča: {item} ({price} €). Datum: {date}, ura: {time}.{note} Prosim za potrditev.",regMsg:"Prijava gostov – {unit}, {name}",fbMsg:"Povratna informacija ({stars}★) – {unit}:\n",sample:"Vzorčni podatki za predstavitev · Welcomi360° demo",edit:"Način urejanja",editHelp:"Tapnite predmet v 360° ali poravnajte križec.",copyCode:"Kopiraj hotspot",gyro:"Žiroskop deluje na objavljeni spletni strani.",mailAt:"E-pošta:"},
+    en:{tabs:["Arrival","Home","Extras","Guide","Leave"],introK:"Your digital reception",introH:"Welcome, {guest} family",introP:"Everything for a carefree stay at {name}: the way to your door, codes, how-tos and the best local tips – in your pocket.",host:"Your host",go:"Unlock your welcome",welcomeH:"The way to your door",welcomeP:"Drag with your finger and follow the blue dots.",drag:"Drag to look around",codesH:"Your codes",codesP:"One tap and the code is copied.",copy:"Copy",copied:"Copied",ci:"Check-in from",co:"Check-out by",pcH:"Pre-arrival guest registration",pcP:"Done in 1 minute – no waiting when you arrive.",pcBtn:"Fill in registration",homeH:"Your apartment",homeP:"Tap any appliance to see how it works.",wfN:"Network",wfP:"Password",wfBtn:"Copy password",exH:"Make your stay special",exP:"Pick and order in 10 seconds.",exOwner:"For owners: every order goes straight to WhatsApp – no commission.",order:"Order",gdH:"Maja's secret guide",gdP:"Places we go to ourselves.",navi:"Directions",coupon:"Guest coupon",lvH:"Until next time",lvP:"A short list before you leave.",cdL:"Check-out in",cdS:"by {co}",days:"days",h:"h",min:"min",show360:"Show 360°",rtH:"How was your stay?",rtP:"Your opinion means a lot to us.",th5:"Thank you, you made our day!",th5p:"Would you share it with other travellers? It takes 30 seconds.",low:"We're sorry it wasn't perfect.",lowp:"Tell us directly what we can improve – Maja will reply personally.",lowPh:"What could have been better?",send:"Send",wa:"Send via WhatsApp",mail:"Send by email",copyMsg:"Copy message",pay:"Pay now",unit:"Apartment",time:"Preferred time",date:"Date",noteF:"Note (optional)",preview:"Message to the host",guestN:"Guest",fn:"First name",ln:"Last name",bd:"Date of birth",doc:"Document no.",cit:"Citizenship",add:"+ Add guest",privacy:"Nothing is stored in the app – you send it straight to your host.",step:"Step",orderMsg:"Hello, the guest from {unit} would like to order: {item} (€{price}). Date: {date}, time: {time}.{note} Please confirm.",regMsg:"Guest registration – {unit}, {name}",fbMsg:"Feedback ({stars}★) – {unit}:\n",sample:"Sample data for demonstration · Welcomi360° demo",edit:"Edit mode",editHelp:"Tap an object in 360° or align the crosshair.",copyCode:"Copy hotspot",gyro:"The gyroscope works on the published website.",mailAt:"Email:"},
+    de:{tabs:["Anreise","Wohnung","Extras","Tipps","Abreise"],introK:"Ihre digitale Rezeption",introH:"Willkommen, Familie {guest}",introP:"Alles für einen sorglosen Aufenthalt in der {name}: Weg zur Tür, Codes, Anleitungen und die besten Tipps – in Ihrer Tasche.",host:"Ihre Gastgeberin",go:"Willkommen öffnen",welcomeH:"Der Weg zu Ihrer Tür",welcomeP:"Mit dem Finger ziehen und den blauen Punkten folgen.",drag:"Ziehen zum Umsehen",codesH:"Ihre Codes",codesP:"Ein Tipp und der Code ist kopiert.",copy:"Kopieren",copied:"Kopiert",ci:"Check-in ab",co:"Check-out bis",pcH:"Gästeanmeldung vor Anreise",pcP:"In 1 Minute erledigt – kein Warten bei Ankunft.",pcBtn:"Anmeldung ausfüllen",homeH:"Ihr Apartment",homeP:"Tippen Sie ein Gerät an – so funktioniert es.",wfN:"Netzwerk",wfP:"Passwort",wfBtn:"Passwort kopieren",exH:"Machen Sie es besonders",exP:"In 10 Sekunden auswählen und bestellen.",exOwner:"Für Vermieter: jede Bestellung kommt direkt per WhatsApp – ohne Provision.",order:"Bestellen",gdH:"Majas Geheimtipps",gdP:"Orte, an die wir selbst gehen.",navi:"Navigation",coupon:"Gäste-Gutschein",lvH:"Bis zum nächsten Mal",lvP:"Kurze Liste vor der Abreise.",cdL:"Check-out in",cdS:"bis {co}",days:"Tage",h:"Std",min:"Min",show360:"360° zeigen",rtH:"Wie zufrieden waren Sie?",rtP:"Ihre Meinung bedeutet uns viel.",th5:"Danke, Sie haben uns den Tag versüßt!",th5p:"Möchten Sie es anderen Reisenden erzählen? Dauert 30 Sekunden.",low:"Es tut uns leid, dass es nicht perfekt war.",lowp:"Sagen Sie uns direkt, was wir verbessern können – Maja antwortet persönlich.",lowPh:"Was hätte besser sein können?",send:"Senden",wa:"Per WhatsApp senden",mail:"Per E-Mail senden",copyMsg:"Nachricht kopieren",pay:"Jetzt bezahlen",unit:"Apartment",time:"Gewünschte Uhrzeit",date:"Datum",noteF:"Notiz (optional)",preview:"Nachricht an die Gastgeberin",guestN:"Gast",fn:"Vorname",ln:"Nachname",bd:"Geburtsdatum",doc:"Ausweis-Nr.",cit:"Staatsangehörigkeit",add:"+ Gast hinzufügen",privacy:"Nichts wird in der App gespeichert – Sie senden es direkt an die Gastgeberin.",step:"Schritt",orderMsg:"Hallo, der Gast aus {unit} bestellt: {item} ({price} €). Datum: {date}, Uhrzeit: {time}.{note} Bitte um Bestätigung.",regMsg:"Gästeanmeldung – {unit}, {name}",fbMsg:"Feedback ({stars}★) – {unit}:\n",sample:"Beispieldaten zur Präsentation · Welcomi360° Demo",edit:"Bearbeitungsmodus",editHelp:"Objekt im 360° antippen oder Fadenkreuz ausrichten.",copyCode:"Hotspot kopieren",gyro:"Das Gyroskop funktioniert auf der veröffentlichten Website.",mailAt:"E-Mail:"},
+    it:{tabs:["Arrivo","Casa","Extra","Guida","Partenza"],introK:"La vostra reception digitale",introH:"Benvenuti, famiglia {guest}",introP:"Tutto per un soggiorno sereno a {name}: la strada fino alla porta, i codici, le istruzioni e i migliori consigli locali – in tasca.",host:"La vostra host",go:"Apri il benvenuto",welcomeH:"La strada fino alla porta",welcomeP:"Trascinate con il dito e seguite i punti blu.",drag:"Trascinate per guardare",codesH:"I vostri codici",codesP:"Un tocco e il codice è copiato.",copy:"Copia",copied:"Copiato",ci:"Check-in dalle",co:"Check-out entro",pcH:"Registrazione ospiti prima dell'arrivo",pcP:"Fatto in 1 minuto – nessuna attesa all'arrivo.",pcBtn:"Compila la registrazione",homeH:"Il vostro appartamento",homeP:"Toccate un apparecchio per vedere come funziona.",wfN:"Rete",wfP:"Password",wfBtn:"Copia password",exH:"Rendete speciale il soggiorno",exP:"Scegliete e ordinate in 10 secondi.",exOwner:"Per i proprietari: ogni ordine arriva su WhatsApp – senza commissioni.",order:"Ordina",gdH:"La guida segreta di Maja",gdP:"I posti dove andiamo anche noi.",navi:"Navigazione",coupon:"Coupon ospiti",lvH:"Alla prossima",lvP:"Breve lista prima della partenza.",cdL:"Check-out tra",cdS:"entro le {co}",days:"giorni",h:"h",min:"min",show360:"Mostra 360°",rtH:"Com'è andato il soggiorno?",rtP:"La vostra opinione conta molto.",th5:"Grazie, ci avete reso felici!",th5p:"Lo condividereste con altri viaggiatori? Bastano 30 secondi.",low:"Ci dispiace che non sia stato perfetto.",lowp:"Diteci direttamente cosa migliorare – Maja risponderà di persona.",lowPh:"Cosa poteva andare meglio?",send:"Invia",wa:"Invia su WhatsApp",mail:"Invia per email",copyMsg:"Copia messaggio",pay:"Paga ora",unit:"Appartamento",time:"Ora preferita",date:"Data",noteF:"Nota (facoltativa)",preview:"Messaggio per l'host",guestN:"Ospite",fn:"Nome",ln:"Cognome",bd:"Data di nascita",doc:"N. documento",cit:"Cittadinanza",add:"+ Aggiungi ospite",privacy:"Nulla viene salvato nell'app – lo inviate direttamente all'host.",step:"Passo",orderMsg:"Buongiorno, l'ospite di {unit} ordina: {item} ({price} €). Data: {date}, ora: {time}.{note} Grazie della conferma.",regMsg:"Registrazione ospiti – {unit}, {name}",fbMsg:"Feedback ({stars}★) – {unit}:\n",sample:"Dati di esempio per la presentazione · Welcomi360° demo",edit:"Modalità modifica",editHelp:"Toccate un oggetto nel 360° o allineate il mirino.",copyCode:"Copia hotspot",gyro:"Il giroscopio funziona sul sito pubblicato.",mailAt:"Email:"},
+    hr:{tabs:["Dolazak","Apartman","Ponuda","Vodič","Odlazak"],introK:"Vaša digitalna recepcija",introH:"Dobrodošli, obitelji {guest}",introP:"Sve za bezbrižan odmor u {name}: put do vrata, kodovi, upute i najbolje lokalne preporuke – u vašem džepu.",host:"Vaš domaćin",go:"Otključajte svoj doček",welcomeH:"Put do vaših vrata",welcomeP:"Povlačite prstom i slijedite plave točke.",drag:"Povucite za pogled uokolo",codesH:"Vaši kodovi",codesP:"Jedan dodir i kod je kopiran.",copy:"Kopiraj",copied:"Kopirano",ci:"Prijava od",co:"Odjava do",pcH:"Prijava gostiju prije dolaska",pcP:"Gotovo za 1 minutu – bez čekanja pri dolasku.",pcBtn:"Ispuni prijavu",homeH:"Vaš apartman",homeP:"Dodirnite uređaj da vidite kako radi.",wfN:"Mreža",wfP:"Lozinka",wfBtn:"Kopiraj lozinku",exH:"Učinite boravak posebnim",exP:"Odaberite i naručite za 10 sekundi.",exOwner:"Za vlasnike: svaka narudžba ide ravno na WhatsApp – bez provizije.",order:"Naruči",gdH:"Majin tajni vodič",gdP:"Mjesta u koja i sami odlazimo.",navi:"Navigacija",coupon:"Kupon za goste",lvH:"Do sljedećeg puta",lvP:"Kratak popis prije odlaska.",cdL:"Odjava za",cdS:"do {co}",days:"dana",h:"h",min:"min",show360:"Prikaži 360°",rtH:"Kako vam je bilo?",rtP:"Vaše nam mišljenje puno znači.",th5:"Hvala, uljepšali ste nam dan!",th5p:"Biste li to podijelili s drugim putnicima? Traje 30 sekundi.",low:"Žao nam je što nije bilo savršeno.",lowp:"Recite nam izravno što možemo poboljšati – Maja će vam osobno odgovoriti.",lowPh:"Što je moglo biti bolje?",send:"Pošalji",wa:"Pošalji putem WhatsAppa",mail:"Pošalji e-poštom",copyMsg:"Kopiraj poruku",pay:"Plati sada",unit:"Apartman",time:"Željeno vrijeme",date:"Datum",noteF:"Napomena (neobavezno)",preview:"Poruka domaćinu",guestN:"Gost",fn:"Ime",ln:"Prezime",bd:"Datum rođenja",doc:"Br. dokumenta",cit:"Državljanstvo",add:"+ Dodaj gosta",privacy:"Ništa se ne sprema u aplikaciji – šaljete izravno domaćinu.",step:"Korak",orderMsg:"Dobar dan, gost iz {unit} želi naručiti: {item} (€{price}). Datum: {date}, vrijeme: {time}.{note} Molim potvrdu.",regMsg:"Prijava gosta – {unit}, {name}",fbMsg:"Povratna informacija ({stars}★) – {unit}:\n",sample:"Uzorak podataka za demonstraciju · Welcomi360° demo",edit:"Način uređivanja",editHelp:"Dodirnite predmet u 360° ili poravnajte nišan.",copyCode:"Kopiraj točku",gyro:"Žiroskop radi na objavljenoj web-stranici.",mailAt:"E-pošta:"},
+    es:{tabs:["Llegada","Alojamiento","Extras","Guía","Salida"],introK:"Su recepción digital",introH:"Bienvenida, familia {guest}",introP:"Todo para una estancia sin preocupaciones en {name}: el camino hasta su puerta, códigos, instrucciones y los mejores consejos locales, en su bolsillo.",host:"Su anfitrión",go:"Abra su bienvenida",welcomeH:"El camino hasta su puerta",welcomeP:"Arrastre con el dedo y siga los puntos azules.",drag:"Arrastre para mirar alrededor",codesH:"Sus códigos",codesP:"Un toque y el código se copia.",copy:"Copiar",copied:"Copiado",ci:"Check-in desde",co:"Check-out antes de",pcH:"Registro de huéspedes antes de la llegada",pcP:"Listo en 1 minuto, sin esperas al llegar.",pcBtn:"Rellenar registro",homeH:"Su apartamento",homeP:"Toque un aparato para ver cómo funciona.",wfN:"Red",wfP:"Contraseña",wfBtn:"Copiar contraseña",exH:"Haga especial su estancia",exP:"Elija y pida en 10 segundos.",exOwner:"Para propietarios: cada pedido va directo a WhatsApp, sin comisión.",order:"Pedir",gdH:"La guía secreta de Maja",gdP:"Lugares a los que vamos nosotros mismos.",navi:"Cómo llegar",coupon:"Cupón para huéspedes",lvH:"Hasta la próxima",lvP:"Una lista breve antes de irse.",cdL:"Check-out en",cdS:"antes de {co}",days:"días",h:"h",min:"min",show360:"Ver 360°",rtH:"¿Qué tal su estancia?",rtP:"Su opinión nos importa mucho.",th5:"¡Gracias, nos han alegrado el día!",th5p:"¿La compartiría con otros viajeros? Solo lleva 30 segundos.",low:"Lamentamos que no fuera perfecta.",lowp:"Cuéntenos directamente qué podemos mejorar: Maja responderá personalmente.",lowPh:"¿Qué se podría mejorar?",send:"Enviar",wa:"Enviar por WhatsApp",mail:"Enviar por correo",copyMsg:"Copiar mensaje",pay:"Pagar ahora",unit:"Apartamento",time:"Hora preferida",date:"Fecha",noteF:"Nota (opcional)",preview:"Mensaje al anfitrión",guestN:"Huésped",fn:"Nombre",ln:"Apellidos",bd:"Fecha de nacimiento",doc:"N.º de documento",cit:"Nacionalidad",add:"+ Añadir huésped",privacy:"La app no guarda nada: lo envía directamente a su anfitrión.",step:"Paso",orderMsg:"Hola, el huésped de {unit} quiere pedir: {item} (€{price}). Fecha: {date}, hora: {time}.{note} Por favor, confirme.",regMsg:"Registro de huésped – {unit}, {name}",fbMsg:"Opinión ({stars}★) – {unit}:\n",sample:"Datos de ejemplo para la demostración · Demo de Welcomi360°",edit:"Modo de edición",editHelp:"Toque un objeto en 360° o alinee la mira.",copyCode:"Copiar punto",gyro:"El giroscopio funciona en la web publicada.",mailAt:"Correo:"},
+    fr:{tabs:["Arrivée","Logement","Extras","Guide","Départ"],introK:"Votre réception numérique",introH:"Bienvenue, famille {guest}",introP:"Tout pour un séjour sans souci à {name} : le chemin jusqu'à votre porte, les codes, les modes d'emploi et les meilleurs conseils locaux – dans votre poche.",host:"Votre hôte",go:"Ouvrez votre accueil",welcomeH:"Le chemin jusqu'à votre porte",welcomeP:"Faites glisser le doigt et suivez les points bleus.",drag:"Glissez pour regarder autour",codesH:"Vos codes",codesP:"Un clic et le code est copié.",copy:"Copier",copied:"Copié",ci:"Arrivée à partir de",co:"Départ avant",pcH:"Enregistrement des voyageurs avant l'arrivée",pcP:"Fait en 1 minute – sans attente à l'arrivée.",pcBtn:"Remplir l'enregistrement",homeH:"Votre appartement",homeP:"Touchez un appareil pour voir comment il fonctionne.",wfN:"Réseau",wfP:"Mot de passe",wfBtn:"Copier le mot de passe",exH:"Rendez votre séjour spécial",exP:"Choisissez et commandez en 10 secondes.",exOwner:"Pour les propriétaires : chaque commande arrive directement sur WhatsApp – sans commission.",order:"Commander",gdH:"Le guide secret de Maja",gdP:"Des endroits où nous allons nous-mêmes.",navi:"Itinéraire",coupon:"Bon pour les voyageurs",lvH:"À la prochaine",lvP:"Une courte liste avant de partir.",cdL:"Départ dans",cdS:"avant {co}",days:"j",h:"h",min:"min",show360:"Voir en 360°",rtH:"Comment était votre séjour ?",rtP:"Votre avis compte beaucoup pour nous.",th5:"Merci, vous nous avez fait plaisir !",th5p:"Le partageriez-vous avec d'autres voyageurs ? Cela prend 30 secondes.",low:"Nous sommes désolés que ce n'ait pas été parfait.",lowp:"Dites-nous directement ce que nous pouvons améliorer – Maja vous répondra personnellement.",lowPh:"Qu'est-ce qui aurait pu être mieux ?",send:"Envoyer",wa:"Envoyer via WhatsApp",mail:"Envoyer par e-mail",copyMsg:"Copier le message",pay:"Payer maintenant",unit:"Appartement",time:"Heure souhaitée",date:"Date",noteF:"Remarque (facultatif)",preview:"Message à l'hôte",guestN:"Voyageur",fn:"Prénom",ln:"Nom",bd:"Date de naissance",doc:"N° de document",cit:"Nationalité",add:"+ Ajouter un voyageur",privacy:"Rien n'est enregistré dans l'application – vous l'envoyez directement à votre hôte.",step:"Étape",orderMsg:"Bonjour, le voyageur de {unit} souhaite commander : {item} (€{price}). Date : {date}, heure : {time}.{note} Merci de confirmer.",regMsg:"Enregistrement voyageur – {unit}, {name}",fbMsg:"Avis ({stars}★) – {unit} :\n",sample:"Données d'exemple pour la démonstration · Démo Welcomi360°",edit:"Mode édition",editHelp:"Touchez un objet en 360° ou alignez le viseur.",copyCode:"Copier le point",gyro:"Le gyroscope fonctionne sur le site publié.",mailAt:"E-mail :"},
+  }
+};
+</script>
+
+<script>
+{
+/* ================= helpers ================= */
+const C = window.CONFIG, P = C.property;
+const $ = s => document.querySelector(s);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const store = { get(k, d){ try { const v = localStorage.getItem('s360_'+k); return v == null ? d : JSON.parse(v); } catch(e){ return d; } }, set(k, v){ try { localStorage.setItem('s360_'+k, JSON.stringify(v)); } catch(e){} } };
+let lang = store.get('lang', 'sl');
+if (!['sl','hr','en','de','it','es','fr'].includes(lang)) lang = 'en';
+/* ===== dodatni jeziki: HR / ES / FR (ključ = angleško besedilo) ===== */
+const TRI = { hr: 0, es: 1, fr: 2 };
+const TR = {
+"Main entrance":["Glavni ulaz","Entrada principal","Entrée principale"],
+"Key safe":["Sef za ključeve","Caja de llaves","Boîte à clés"],
+"Apartment Lavanda":["Apartman Lavanda","Apartamento Lavanda","Appartement Lavanda"],
+"Parking":["Parking","Aparcamiento","Parking"],
+"Park in spot P2 in front of the house.":["Parkirajte na mjesto P2 ispred kuće.","Aparque en la plaza P2, delante de la casa.","Garez-vous à la place P2, devant la maison."],
+"To the entrance":["Prema ulazu","Hacia la entrada","Vers l'entrée"],
+"Your spot P2":["Vaše mjesto P2","Su plaza P2","Votre place P2"],
+"Spot P2 is reserved for you, right by the stone wall. The EV charger is at the courtyard gate (Type 2, free).":["Mjesto P2 rezervirano je za vas, odmah uz kameni zid. Punionica za e-aute je kod vrata dvorišta (Type 2, besplatno).","La plaza P2 está reservada para usted, junto al muro de piedra. El cargador para coches eléctricos está en la puerta del patio (Tipo 2, gratis).","La place P2 vous est réservée, juste à côté du mur en pierre. La borne de recharge est au portail de la cour (Type 2, gratuite)."],
+"Rubbish bins":["Kante za smeće","Contenedores de basura","Poubelles"],
+"Yellow: packaging · Blue: paper · Brown: organic · Grey: other. Glass goes to the bin at the end of the street.":["Žuta: ambalaža · Plava: papir · Smeđa: bio · Siva: ostalo. Staklo ide u kontejner na kraju ulice.","Amarillo: envases · Azul: papel · Marrón: orgánico · Gris: resto. El vidrio va al contenedor del final de la calle.","Jaune : emballages · Bleue : papier · Marron : bio · Grise : autres. Le verre va dans le conteneur au bout de la rue."],
+"The key safe is right of the door.":["Sef za ključeve je desno od vrata.","La caja de llaves está a la derecha de la puerta.","La boîte à clés est à droite de la porte."],
+"Lift the cover, enter the code and press OPEN. Return the key afterwards and scramble the digits.":["Podignite poklopac, utipkajte kod i pritisnite OPEN. Ključ nakon uporabe vratite i promiješajte brojeve.","Levante la tapa, introduzca el código y pulse OPEN. Después devuelva la llave y mezcle los dígitos.","Soulevez le cache, saisissez le code et appuyez sur OPEN. Remettez ensuite la clé et brouillez les chiffres."],
+"Go inside":["Uđite u kuću","Entrar en la casa","Entrer dans la maison"],
+"Back to parking":["Natrag na parking","Volver al aparcamiento","Retour au parking"],
+"Hallway":["Hodnik","Pasillo","Couloir"],
+"Your apartment is the first door on the left.":["Vaš apartman su prva vrata lijevo.","Su apartamento es la primera puerta a la izquierda.","Votre appartement est la première porte à gauche."],
+"Smart lock":["Pametna brava","Cerradura inteligente","Serrure connectée"],
+"Touch the keypad to wake it. Enter the code and press ✓. The door locks itself after 30 seconds.":["Dodirnite tipkovnicu da zasvijetli. Utipkajte kod i pritisnite ✓. Vrata se sama zaključaju nakon 30 sekundi.","Toque el teclado para activarlo. Introduzca el código y pulse ✓. La puerta se cierra sola a los 30 segundos.","Touchez le clavier pour l'allumer. Saisissez le code et appuyez sur ✓. La porte se verrouille seule après 30 secondes."],
+"Enter the apartment":["Uđite u apartman","Entrar en el apartamento","Entrer dans l'appartement"],
+"Back":["Natrag","Atrás","Retour"],
+"Living area":["Dnevni boravak","Salón","Séjour"],
+"Tap the green dots on the appliances.":["Dodirnite zelene točke na uređajima.","Toque los puntos verdes de los aparatos.","Touchez les points verts sur les appareils."],
+"Air con":["Klima","Aire acondicionado","Climatisation"],
+"The AC pauses automatically when a window is open.":["Klima se automatski isključuje kad je prozor otvoren.","El aire se pausa automáticamente si hay una ventana abierta.","La clim se met en pause automatiquement quand une fenêtre est ouverte."],
+"Hob & oven":["Ploča i pećnica","Placa y horno","Plaques et four"],
+"Use only pans with a magnetic base – they're in the left cupboard.":["Koristite samo posuđe s magnetnim dnom – nalazi se u lijevom ormariću.","Use solo sartenes con base magnética: están en el armario de la izquierda.","Utilisez uniquement des casseroles à fond magnétique – elles sont dans le placard de gauche."],
+"Coffee":["Kava","Café","Café"],
+"Dishwasher":["Perilica posuđa","Lavavajillas","Lave-vaisselle"],
+"TV & Netflix":["TV i Netflix","TV y Netflix","TV et Netflix"],
+"HDMI 2 is for your laptop – the cable is in the drawer.":["HDMI 2 je za vaše prijenosno računalo – kabel je u ladici.","HDMI 2 es para su portátil: el cable está en el cajón.","HDMI 2 est pour votre ordinateur portable – le câble est dans le tiroir."],
+"Wi-Fi":["Wi-Fi","Wi-Fi","Wi-Fi"],
+"To the terrace":["Na terasu","A la terraza","Vers la terrasse"],
+"Sea-view terrace":["Terasa s pogledom na more","Terraza con vistas al mar","Terrasse avec vue sur la mer"],
+"Breakfast under the pergola, evenings at sunset.":["Doručak pod pergolom, večeri uz zalazak sunca.","Desayuno bajo la pérgola y cenas al atardecer.","Petit-déjeuner sous la pergola, soirées au coucher du soleil."],
+"Sea view":["Pogled na more","Vistas al mar","Vue sur la mer"],
+"If the maestral wind blows, close the shades.":["Ako puše maestral, zatvorite sjenila.","Si sopla el mistral, cierre los toldos.","Si le mistral souffle, fermez les stores."],
+"Sun loungers":["Ležaljke","Tumbonas","Transats"],
+"Beach towels are in the cupboard under the stairs. Put them in the basket after use.":["Ručnici za plažu su u ormaru ispod stepenica. Nakon uporabe stavite ih u košaru.","Las toallas de playa están en el armario bajo la escalera. Después de usarlas, déjelas en la cesta.","Les serviettes de plage sont dans le placard sous l'escalier. Après usage, mettez-les dans le panier."],
+"Back inside":["Natrag unutra","Volver dentro","Retour à l'intérieur"],
+"Entrance":["Ulaz","Entrada","Entrée"],
+"Late check-out until 13:00":["Kasni odlazak do 13:00","Salida tardía hasta las 13:00","Départ tardif jusqu'à 13h00"],
+"No rush. One more breakfast on the terrace.":["Bez žurbe. Još jedan doručak na terasi.","Sin prisas. Un desayuno más en la terraza.","Sans se presser. Encore un petit-déjeuner sur la terrasse."],
+"Early check-in from 12:00":["Rani dolazak od 12:00","Llegada anticipada desde las 12:00","Arrivée anticipée dès 12h00"],
+"Drop your bags and start the holiday sooner.":["Ostavite prtljagu i počnite odmor ranije.","Deje las maletas y empiece antes las vacaciones.","Posez vos bagages et commencez les vacances plus tôt."],
+"Local breakfast basket":["Košara lokalnog doručka","Cesta de desayuno local","Panier de petit-déjeuner local"],
+"Dalmatian prosciutto, cheese, honey, homemade bread, eggs – at your door at 8:00.":["Dalmatinski pršut, sir, med, domaći kruh, jaja – pred vašim vratima u 8:00.","Jamón dálmata, queso, miel, pan casero y huevos: a su puerta a las 8:00.","Jambon dalmate, fromage, miel, pain maison, œufs – devant votre porte à 8h00."],
+"Dinner on the terrace":["Večera na terasi","Cena en la terraza","Dîner sur la terrasse"],
+"A local chef grills fresh fish. Table, candles, wine.":["Lokalni kuhar peče svježu ribu na žaru. Stol, svijeće, vino.","Un chef local prepara pescado fresco a la parrilla. Mesa, velas y vino.","Un chef local grille du poisson frais. Table, bougies, vin."],
+"Kayak or SUP (day)":["Kajak ili SUP (dan)","Kayak o SUP (día)","Kayak ou paddle (journée)"],
+"Paddle to the hidden coves below the house. Life vest and dry bag included.":["Veslajte do skrivenih uvala ispod kuće. Prsluk za spašavanje i vodootporna vreća uključeni.","Reme hasta las calas escondidas bajo la casa. Chaleco salvavidas y bolsa estanca incluidos.","Pagayez jusqu'aux criques cachées sous la maison. Gilet de sauvetage et sac étanche inclus."],
+"Where to eat":["Gdje dobro jesti","Dónde comer","Où manger"],
+"Hidden gems":["Skriveni kutci","Rincones ocultos","Coins secrets"],
+"Shop & pharmacy":["Trgovina i ljekarna","Tienda y farmacia","Magasin et pharmacie"],
+"Activities":["Aktivnosti","Actividades","Activités"],
+"Order the pašticada or grilled fish. Book a terrace table.":["Naručite pašticadu ili ribu s roštilja. Rezervirajte stol na terasi.","Pida la pašticada o el pescado a la parrilla. Reserve mesa en la terraza.","Commandez la pašticada ou le poisson grillé. Réservez une table en terrasse."],
+"Free aperitif":["Besplatan aperitiv","Aperitivo gratis","Apéritif offert"],
+"Wood-fired pizza. It gets busy after sunset – come at 18:30.":["Pizza iz krušne peći. Poslije zalaska sunca je gužva – dođite u 18:30.","Pizza al horno de leña. Se llena después del atardecer: venga a las 18:30.","Pizza au feu de bois. Beaucoup de monde après le coucher du soleil – venez à 18h30."],
+"10% off":["10 % popusta","10 % de descuento","10 % de réduction"],
+"Pebble cove, 10 minutes on foot. Come before 9:00 and have the sea to yourself.":["Šljunčana uvala, 10 minuta pješice. Dođite prije 9:00 i more je samo vaše.","Cala de guijarros a 10 minutos a pie. Llegue antes de las 9:00 y tendrá el mar para usted solo.","Crique de galets à 10 minutes à pied. Venez avant 9h00 et la mer sera à vous seul."],
+"20-minute walk on a stone path. Bring water and a hat.":["20 minuta hoda kamenom stazom. Ponesite vodu i kapu.","20 minutos andando por un sendero de piedra. Lleve agua y gorra.","20 minutes de marche sur un sentier de pierre. Prenez de l'eau et un chapeau."],
+"Open daily 6–21. Fresh burek and bread from 6:30. Pharmacy next door.":["Otvoreno svaki dan 6–21. Svjež burek i kruh od 6:30. Ljekarna je pokraj.","Abierto a diario de 6 a 21. Burek y pan recién hechos desde las 6:30. Farmacia al lado.","Ouvert tous les jours de 6h à 21h. Burek et pain frais dès 6h30. Pharmacie à côté."],
+"Departs 9:30 from the marina. Buy online and save 10%.":["Polazak u 9:30 iz marine. Kupite online i uštedite 10 %.","Sale a las 9:30 de la marina. Compre en línea y ahorre un 10 %.","Départ à 9h30 de la marina. Achetez en ligne et économisez 10 %."],
+"Free drink on board":["Besplatno piće na brodu","Bebida gratis a bordo","Boisson offerte à bord"],
+"Switch off the AC and lights":["Ugasite klimu i svjetla","Apague el aire y las luces","Éteignez la clim et les lumières"],
+"Leave dishes in the dishwasher and start it":["Posuđe ostavite u perilici i pokrenite je","Deje los platos en el lavavajillas y póngalo en marcha","Laissez la vaisselle dans le lave-vaisselle et lancez-le"],
+"Take the rubbish to the bins":["Smeće odnesite do kanti","Lleve la basura a los contenedores","Sortez les déchets aux poubelles"],
+"Close windows and terrace door":["Zatvorite prozore i vrata terase","Cierre las ventanas y la puerta de la terraza","Fermez les fenêtres et la porte de la terrasse"],
+"Return the key to the safe and scramble the code":["Vratite ključ u sef i promiješajte kod","Devuelva la llave a la caja y mezcle el código","Remettez la clé dans la boîte et brouillez le code"],
+"The remote is in the drawer under the TV.":["Daljinski je u ladici ispod TV-a.","El mando está en el cajón bajo la TV.","La télécommande est dans le tiroir sous la TV."],
+"Press ON, then MODE: ☀ heat or ❄ cool.":["Pritisnite ON, zatim MODE: ☀ grijanje ili ❄ hlađenje.","Pulse ON y luego MODE: ☀ calor o ❄ frío.","Appuyez sur ON puis MODE : ☀ chaud ou ❄ froid."],
+"Set 22 °C – the most comfortable and efficient.":["Postavite 22 °C – najugodnije i najučinkovitije.","Ajuste 22 °C: lo más cómodo y eficiente.","Réglez 22 °C – le plus confortable et efficace."],
+"Press ⏻ to switch on.":["Pritisnite ⏻ za uključivanje.","Pulse ⏻ para encender.","Appuyez sur ⏻ pour allumer."],
+"Unlock child lock by holding the 🔒 key for 3 seconds.":["Dječju bravu otključate držeći tipku 🔒 3 sekunde.","Desactive el bloqueo infantil manteniendo la tecla 🔒 3 segundos.","Désactivez la sécurité enfant en maintenant la touche 🔒 3 secondes."],
+"Pick a zone and set the power with + / –.":["Odaberite zonu i podesite snagu tipkama + / –.","Elija una zona y ajuste la potencia con + / –.","Choisissez une zone et réglez la puissance avec + / –."],
+"Capsules are in the drawer below (first 10 are free).":["Kapsule su u ladici ispod (prvih 10 je besplatno).","Las cápsulas están en el cajón de abajo (las 10 primeras son gratis).","Les capsules sont dans le tiroir du dessous (les 10 premières sont gratuites)."],
+"Lift the lever, insert a capsule, close.":["Podignite ručicu, umetnite kapsulu, zatvorite.","Levante la palanca, inserte una cápsula y cierre.","Soulevez le levier, insérez une capsule, refermez."],
+"Small button = espresso, large = lungo.":["Malo dugme = espresso, veliko = lungo.","Botón pequeño = espresso, grande = lungo.","Petit bouton = espresso, grand = lungo."],
+"Tablets are under the sink.":["Tablete su ispod sudopera.","Las pastillas están bajo el fregadero.","Les pastilles sont sous l'évier."],
+"Put one in the door compartment.":["Stavite jednu u pretinac na vratima.","Ponga una en el compartimento de la puerta.","Mettez-en une dans le compartiment de la porte."],
+"Press ECO, then START.":["Pritisnite ECO, zatim START.","Pulse ECO y luego START.","Appuyez sur ECO puis START."],
+"Switch on with the black remote.":["Uključite crnim daljinskim.","Encienda con el mando negro.","Allumez avec la télécommande noire."],
+"Press the red N button for Netflix.":["Za Netflix pritisnite crvenu tipku N.","Pulse el botón rojo N para Netflix.","Appuyez sur le bouton rouge N pour Netflix."],
+"Sign out when leaving: Profile → Sign out.":["Pri odlasku se odjavite: Profil → Odjava.","Cierre sesión al irse: Perfil → Cerrar sesión.","Déconnectez-vous en partant : Profil → Se déconnecter."],
+"The terrace faces west – sunset is around 17:00 in winter, 20:30 in summer.":["Terasa gleda prema zapadu – sunce zalazi oko 17:00 zimi, 20:30 ljeti.","La terraza mira al oeste: el sol se pone hacia las 17:00 en invierno y las 20:30 en verano.","La terrasse est orientée à l'ouest – coucher du soleil vers 17h en hiver, 20h30 en été."],
+"Folding loungers are in the cupboard by the entrance.":["Sklopive ležaljke su u ormaru kraj ulaza.","Las tumbonas plegables están en el armario junto a la entrada.","Les transats pliants sont dans le placard près de l'entrée."],
+"Please keep voices low after 22:00 – the neighbours are asleep.":["Molimo tišina nakon 22:00 – susjedi spavaju.","Por favor, hable bajo después de las 22:00: los vecinos duermen.","Merci de parler doucement après 22h00 – les voisins dorment."],
+"All":["Sve","Todo","Tout"],
+"Choose a demo style":["Odaberite stil prikaza","Elija un estilo de demo","Choisissez un style de démo"],
+"Choose an example":["Odaberite primjer","Elija un ejemplo","Choisissez un exemple"],
+"Illustrated":["Ilustrirano","Ilustrado","Illustré"],
+"Dalmatia, storybook style":["Dalmacija, kao slikovnica","Dalmacia, estilo cuento ilustrado","Dalmatie, style livre d'images"],
+"The same Vila Maestral drawn as an illustration – warm colours, ink outlines, painted sky and sea. No camera.":["Ista Vila Maestral nacrtana kao ilustracija – tople boje, tuš obrisi, naslikano nebo i more. Bez kamere.","La misma Vila Maestral dibujada como ilustración: colores cálidos, contornos de tinta, cielo y mar pintados. Sin cámara.","La même Vila Maestral dessinée en illustration – couleurs chaudes, contours à l'encre, ciel et mer peints. Sans caméra."],
+"Studio 3D":["Studijski 3D","3D de estudio","3D studio"],
+"computer-rendered rooms":["prostori izrađeni računalom","espacios renderizados por ordenador","pièces calculées par ordinateur"],
+"Stone house by the sea, fully rendered in 3D with light and shadows. The \"ideal\" showcase.":["Kamena kuća uz more, potpuno renderirana u 3D sa svjetlom i sjenama. \"Idealna\" izloga.","Casa de piedra junto al mar, totalmente renderizada en 3D con luces y sombras. El escaparate \"ideal\".","Maison en pierre au bord de la mer, entièrement rendue en 3D avec lumière et ombres. La vitrine « idéale »."],
+"Real photos":["Stvarne fotografije","Fotos reales","Photos réelles"],
+"actual 360° shots":["stvarne snimke 360°","tomas reales en 360°","vraies prises de vue 360°"],
+"The same walkthrough with real 360° photos (e.g. Insta360 X4). You can also pick your own panoramas.":["Isti obilazak sa stvarnim fotografijama 360° (npr. Insta360 X4). Možete odabrati i vlastite panorame.","El mismo recorrido con fotos reales en 360° (p. ej. Insta360 X4). También puede elegir sus propias panorámicas.","Le même parcours avec de vraies photos 360° (p. ex. Insta360 X4). Vous pouvez aussi choisir vos propres panoramas."],
+"Your 360° photos":["Vaše fotografije 360°","Sus fotos 360°","Vos photos 360°"],
+"Pick 1–6 panoramas (equirectangular JPG, 2:1 – e.g. an Insta360 X4 export). The order you pick them in = the guest's route. Photos stay in this browser only; nothing is uploaded.":["Odaberite 1–6 panorama (ekvirektangularni JPG, 2:1 – npr. izvoz iz Insta360 X4). Redoslijed odabira = put gosta. Fotografije ostaju samo u ovom pregledniku; ništa se ne šalje.","Elija de 1 a 6 panorámicas (JPG equirrectangular, 2:1; p. ej. exportación de Insta360 X4). El orden de selección es el recorrido del huésped. Las fotos solo quedan en este navegador; no se sube nada.","Choisissez 1 à 6 panoramas (JPG équirectangulaire 2:1, p. ex. export Insta360 X4). L'ordre de sélection = le parcours du voyageur. Les photos restent uniquement dans ce navigateur ; rien n'est envoyé."],
+"Choose photos":["Odaberi fotografije","Elegir fotos","Choisir des photos"],
+"JPG or PNG · up to 6 files":["JPG ili PNG · do 6 datoteka","JPG o PNG · hasta 6 archivos","JPG ou PNG · jusqu'à 6 fichiers"],
+"Tip: then open ?edit=true and place hotspots on real objects.":["Savjet: zatim otvorite ?edit=true i postavite točke na stvarne predmete.","Consejo: abra después ?edit=true y coloque los puntos sobre objetos reales.","Astuce : ouvrez ensuite ?edit=true et placez les points sur de vrais objets."],
+"Preparing panoramas …":["Priprema panorama …","Preparando panorámicas …","Préparation des panoramas …"],
+"not 2:1 – may not be a 360° panorama":["nije 2:1 – možda nije panorama 360°","no es 2:1: puede que no sea una panorámica 360°","pas 2:1 – ce n'est peut-être pas un panorama 360°"],
+"Photo":["Fotografija","Foto","Photo"],
+"Your shot · in this browser only":["Vaša snimka · samo u ovom pregledniku","Su toma · solo en este navegador","Votre prise de vue · uniquement dans ce navigateur"],
+"Next":["Dalje","Siguiente","Suivant"],
+"Choose other photos":["Odaberi druge fotografije","Elegir otras fotos","Choisir d'autres photos"],
+"Example:":["Primjer:","Ejemplo:","Exemple :"]
+};
+const xl = v => Array.isArray(v) ? v.map(xl) : ((TR[v] && TR[v][TRI[lang]]) || v);
+const t = o => o == null ? '' : (typeof o === 'string' ? o : (o[lang] ?? (lang in TRI ? xl(o.en ?? o.sl) : o.sl)));
+const U = k => (C.ui[lang] || C.ui.en)[k] ?? C.ui.sl[k];
+const fill = (s, m) => s.replace(/\{(\w+)\}/g, (_, k) => m[k] ?? '');
+const D2R = Math.PI/180;
+const buzz = n => { try { navigator.vibrate && navigator.vibrate(n); } catch(e){} };
+const qs = new URLSearchParams(location.search);
+let editMode = qs.get('edit') === 'true' || location.hash === '#edit';
+
+const ICON = {
+  arrive:'<path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.6"/>',
+  home:'<path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/><path d="M10 20v-5h4v5"/>',
+  extra:'<path d="M12 3l2.6 5.6 6 .7-4.5 4.1 1.2 6-5.3-3-5.3 3 1.2-6L3.4 9.3l6-.7z"/>',
+  guide:'<path d="M9 4L3 6v14l6-2 6 2 6-2V4l-6 2z"/><path d="M9 4v14M15 6v14"/>',
+  leave:'<path d="M14 4h5v16h-5"/><path d="M10 8l-4 4 4 4M6 12h10"/>',
+  arrow:'<path d="M12 19V6M6 11l6-6 6 6"/>',
+  i:'<circle cx="12" cy="7" r="1.3" fill="currentColor"/><path d="M12 11v7"/>',
+  key:'<circle cx="8" cy="14" r="4"/><path d="M11 11l8-8M16 6l3 3"/>',
+  ac:'<rect x="3" y="5" width="18" height="8" rx="2"/><path d="M7 17c0 1.5 1 2 1 3M12 17c0 1.5 1 2 1 3M17 17c0 1.5 1 2 1 3"/>',
+  hob:'<rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="8.5" cy="10" r="2.5"/><circle cx="15.5" cy="10" r="2.5"/><path d="M7 16h10"/>',
+  coffee:'<path d="M5 9h12v5a5 5 0 0 1-5 5h-2a5 5 0 0 1-5-5z"/><path d="M17 10h1.5a2.5 2.5 0 0 1 0 5H17M9 3c0 1.5 1 1.5 1 3M13 3c0 1.5 1 1.5 1 3"/>',
+  dish:'<rect x="4" y="3" width="16" height="18" rx="2"/><path d="M4 8h16"/><circle cx="12" cy="14.5" r="3.5"/>',
+  tv:'<rect x="3" y="5" width="18" height="12" rx="2"/><path d="M8 21h8"/>',
+  wifi:'<path d="M2 8.8a15 15 0 0 1 20 0M5 12.5a10 10 0 0 1 14 0M8.5 16a5 5 0 0 1 7 0"/><circle cx="12" cy="19.5" r="1" fill="currentColor"/>',
+  bath:'<path d="M4 12h16v3a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5z"/><path d="M6 12V6a2 2 0 0 1 4 0"/>',
+  sun:'<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.5 1.5M17.5 17.5L19 19M5 19l1.5-1.5M17.5 6.5L19 5"/>',
+  full:'<path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/>',
+  gyro:'<rect x="7" y="2" width="10" height="20" rx="2.5"/><path d="M3 9c-1 2-1 4 0 6M21 9c1 2 1 4 0 6"/>',
+  hand:'<path d="M9 11V5a1.5 1.5 0 0 1 3 0v5M12 10V4a1.5 1.5 0 0 1 3 0v6M15 10V6a1.5 1.5 0 0 1 3 0v8a7 7 0 0 1-7 7c-3 0-4.5-1.5-6-4l-2-3.5a1.5 1.5 0 0 1 2.6-1.5L9 14"/>',
+  copy:'<rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a1 1 0 0 1 1-1h9"/>',
+  pin:'<path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.6"/>',
+  wa:'<path d="M4 20l1.3-4A8 8 0 1 1 8 18.7z"/><path d="M9 9.5c0 3 2.5 5.5 5.5 5.5l1-1.5-2-1-1 1c-1-.5-1.5-1-2-2l1-1-1-2z"/>',
+  mail:'<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/>',
+  card:'<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 10h18M7 15h4"/>',
+  check:'<path d="M5 12.5l4.5 4.5L19 7"/>',
+  star:'<path d="M12 2.8l2.8 5.9 6.4.8-4.7 4.4 1.2 6.4L12 17.2l-5.7 3.1 1.2-6.4L2.8 9.5l6.4-.8z"/>'
+};
+const svg = (k, sw=1.9) => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="${sw}" stroke-linecap="round" stroke-linejoin="round">${ICON[k]||''}</svg>`;
+
+/* ================= procedural 360° painter (demo only — replaced by Insta360 JPGs) ================= */
+const TW = 2048, TH = 1024;
+const fr = x => x - Math.floor(x);
+const hash = (x, y=0) => fr(Math.sin(x*127.1 + y*311.7) * 43758.5453);
+const mix = (a, b, k) => [a[0]+(b[0]-a[0])*k, a[1]+(b[1]-a[1])*k, a[2]+(b[2]-a[2])*k];
+const cl = (x,a=0,b=1) => x<a?a:x>b?b:x;
+const ss = (a,b,x) => { const k = cl((x-a)/(b-a)); return k*k*(3-2*k); };
+const hex = h => [parseInt(h.slice(1,3),16), parseInt(h.slice(3,5),16), parseInt(h.slice(5,7),16)];
+const SKY_T = hex('#0a1230'), SKY_M = hex('#2b3d6e'), SKY_H = hex('#f2a072'), SKY_G = hex('#ffcf9a');
+
+function outdoor(dx, dy, dz, o = {}) {
+  const lon = Math.atan2(dx, -dz), lat = Math.asin(cl(dy, -1, 1));
+  // chalet facade (z = -9)
+  if (o.chalet && dz < 0) {
+    const tt = 9 / -dz, x = dx*tt, y = dy*tt;
+    const roof = 1.7 + (4.6 - Math.abs(x)) * 0.55;
+    if (Math.abs(x) < 4.9 && y > -1.6 && y < roof + 0.25) {
+      if (y > 1.45) { // roof
+        if (y > roof) return hex('#e8edf2');
+        if (Math.abs(x) > 4.5) return hex('#1a1f24');
+        const sh = 0.8 + 0.2*hash(Math.floor(x*3), Math.floor(y*5));
+        return [44*sh, 50*sh, 58*sh];
+      }
+      if (Math.abs(x) > 4.5) return null;
+      const win = (x0, x1, y0, y1) => x > x0 && x < x1 && y > y0 && y < y1;
+      const glow = (x0,x1,y0,y1) => { const u=(x-x0)/(x1-x0), v=(y-y0)/(y1-y0); if (Math.abs(u-.5)<.025 || Math.abs(v-.55)<.03) return hex('#3b2616'); const g = 1 - 0.45*Math.hypot(u-.5, v-.35); return [255*g, 186*g, 104*g]; };
+      if (win(-3.4,-2.1,-0.5,0.8)) return glow(-3.4,-2.1,-0.5,0.8);
+      if (win(2.1,3.4,-0.5,0.8)) return glow(2.1,3.4,-0.5,0.8);
+      if (win(-1.1,1.1,2.0,3.0)) return glow(-1.1,1.1,2.0,3.0);
+      if (win(-0.65,0.65,-1.6,0.55)) { const v=(y+1.6)/2.15; return mix(hex('#5a3a22'), hex('#8a5a34'), v*0.6 + 0.2*hash(Math.floor(x*8))); }
+      if (y > 1.25 && y < 1.45) return hex('#4a3020'); // balcony beam
+      const lampG = Math.exp(-((x-0.95)**2 + (y-0.75)**2) * 2.2);
+      let base = y < -0.7 ? mix(hex('#6d6a66'), hex('#8b877f'), hash(Math.floor(x*4+(Math.floor(y*5)%2)*0.5), Math.floor(y*5))) :
+        (() => { const p = Math.floor(x*5); let c = mix(hex('#7a4b2b'), hex('#9a6238'), hash(p)); if (fr(x*5) < .06) c = mix(c, [30,18,10], .6); return c; })();
+      const warm = 0.42 + 0.9*lampG + 0.25*Math.exp(-((Math.abs(x)-2.75)**2)*1.5 - (y-0.1)**2);
+      return [base[0]*warm + 90*lampG, base[1]*warm + 55*lampG, base[2]*warm*0.8];
+    }
+  }
+  // bins enclosure (x = 7)
+  if (o.chalet && dx > 0) {
+    const tt = 7 / dx, z = dz*tt, y = dy*tt;
+    if (z > -2.3 && z < 1.3 && y > -1.6 && y < -0.35) {
+      if (y > -0.5) return hex('#4b3222');
+      const cols = ['#e3b82b','#2e6fc4','#7a4a2a','#6f7478'];
+      const k = Math.floor((z + 2.2) / 0.85);
+      const lz = fr((z + 2.2)/0.85);
+      if (k >= 0 && k < 4 && lz > 0.08 && lz < 0.92 && y < -0.62) { const c = hex(cols[k]); const sh = (y > -0.75 ? 1.15 : 0.75) * (0.85 + 0.15*Math.sin(lz*3.14)); return [c[0]*sh*0.75, c[1]*sh*0.75, c[2]*sh*0.75]; }
+      return mix(hex('#3b281b'), hex('#5a3d28'), hash(Math.floor(z*6)));
+    }
+  }
+  if (dy < 0) { // ground
+    const tt = 1.6 / -dy, x = dx*tt, z = dz*tt, d = Math.hypot(x, z);
+    let c;
+    if (o.chalet && d < 16) {
+      c = mix(hex('#24292d'), hex('#2e3439'), hash(Math.floor(x*9), Math.floor(z*9)));
+      if (z < -2.6 && z > -7.2 && Math.abs(fr((x + 1.3)/2.6) - 0.5) > 0.47) c = hex('#c9cdc6');
+      if (z < -2.6 && z > -2.75 && Math.abs(x) < 6.5) c = hex('#c9cdc6');
+      // P2 marking
+      if (z < -3.6 && z > -5.4 && Math.abs(x) < 0.7) { const u = (x+0.7)/1.4, v = (z+5.4)/1.8; const inP = (u>.1&&u<.25&&v>.1&&v<.9)||(v>.62&&v<.9&&u>.1&&u<.45&&(v>.8||v<.7||u>.36)); const in2 = (u>.55&&u<.9)&&((v>.8&&v<.9)||(v>.1&&v<.2)||(v>.45&&v<.55)||(u>.8&&v>.5&&v<.9)||(u<.65&&v>.1&&v<.5)); if (inP||in2) c = hex('#ff9a5a'); }
+      const pool = Math.exp(-(x*x)*0.06 - (z+8.3)**2*0.12) + 0.6*Math.exp(-((Math.abs(x)-2.75)**2)*0.4 - (z+8.5)**2*0.2);
+      c = [c[0]*(0.45+pool*1.4) + 70*pool, c[1]*(0.45+pool*1.2) + 40*pool, c[2]*(0.45+pool*0.9)];
+    } else {
+      c = mix(hex('#13241b'), hex('#0b1712'), cl(d/40));
+      c = mix(c, hex('#1d3326'), 0.3*hash(Math.floor(x*2), Math.floor(z*2)));
+    }
+    const fog = ss(10, 70, d);
+    return mix(c, hex('#2a3448'), fog*0.6);
+  }
+  // mountains & trees
+  const r1 = 0.11 + 0.05*Math.sin(2.3*lon + 0.7) + 0.032*Math.sin(5.1*lon + 2.1) + 0.012*Math.sin(13*lon + .3) + 0.006*Math.sin(31*lon);
+  const r2 = 0.055 + 0.025*Math.sin(3.7*lon + 1.3) + 0.014*Math.sin(9*lon + 4) + 0.006*Math.sin(23*lon);
+  const kk = lon*48, ki = Math.floor(kk), kf = fr(kk);
+  const tree = 0.012 + 0.04*(1 - Math.abs(2*kf - 1))*(0.5 + 0.5*hash(ki, 3));
+  if (lat < tree) return mix(hex('#07110d'), hex('#0d1b15'), lat/tree);
+  if (lat < r2) return mix(hex('#1b2d3a'), hex('#24384a'), lat/r2);
+  if (lat < r1) { const snow = ss(r1 - 0.03, r1 - 0.005, lat) * (0.6 + 0.4*Math.sin(lon*40)*0.5 + 0.2); return mix(mix(hex('#2d4257'), hex('#3c5470'), lat/r1), hex('#d9c9c6'), cl(snow)); }
+  // sky
+  const h = cl(lat / 1.0);
+  let c = h < 0.22 ? mix(SKY_H, SKY_M, ss(0, 0.22, h)) : mix(SKY_M, SKY_T, ss(0.22, 0.9, h));
+  const g = Math.exp(-((lon + 1.7)**2) * 0.7) * Math.exp(-lat * 7);
+  c = mix(c, SKY_G, cl(g));
+  // moon
+  const mDot = Math.hypot(lon - 1.0, lat - 0.42);
+  if (mDot < 0.028) return hex('#fff6e2');
+  c = mix(c, hex('#9fb0d8'), Math.exp(-mDot*mDot*400) * 0.35);
+  if (lat > 0.08) { const sx = Math.floor(lon*260), sy = Math.floor(lat*260); const s = hash(sx, sy); if (s > 0.993) { const b = (s - 0.993) / 0.007 * cl((lat - 0.08) * 4); c = mix(c, [255,255,245], b); } }
+  return c;
+}
+
+function wood(u, v, base, w = 0.16) { const p = Math.floor(u / w); let c = mix(base, [base[0]*1.25, base[1]*1.2, base[2]*1.1], hash(p, 7)); c = mix(c, [c[0]*0.82, c[1]*0.8, c[2]*0.8], 0.5 + 0.5*Math.sin(v*22 + hash(p)*40 + Math.sin(v*5)*2)); if (fr(u / w) < 0.05) c = mix(c, [20,12,6], 0.55); return c; }
+function floorWood(x, z, base) { const row = Math.floor(z / 0.19); const off = hash(row, 2) * 1.3; const col = Math.floor((x + off) / 1.3); let c = mix(base, [base[0]*1.3, base[1]*1.25, base[2]*1.15], hash(row, col)); c = mix(c, [c[0]*0.85, c[1]*0.83, c[2]*0.8], 0.5 + 0.5*Math.sin(x*9 + hash(col, row)*30)); if (fr(z / 0.19) < 0.05 || fr((x + off) / 1.3) < 0.006) c = mix(c, [25,15,8], 0.5); return c; }
+const R = (x0, x1, y0, y1, f) => ({ x0, x1, y0, y1, f });
+
+const ROOMS = {
+  vhod: { W: 2, D: 2.2, F: 1.6, C: 1.05, lamp: [-0.85, 0.35, -2.0], li: 2.0, amb: 0.32,
+    wall: (f, u, v) => wood(u + (f === 'E' ? 3 : 0), v, hex('#7a4d2e'), 0.14),
+    floor: (x, z) => { const c = mix(hex('#5f5a54'), hex('#77716a'), hash(Math.floor(x*2.2), Math.floor(z*2.2))); return (fr(x*2.2) < .03 || fr(z*2.2) < .03) ? mix(c, [30,30,30], .5) : c; },
+    ceil: (x, z) => wood(x, z, hex('#5b3a22'), 0.2),
+    open: (f, u, v) => f === 'S' && Math.abs(u) < 1.75 && v < 0.85,
+    decals: { N: [
+      R(-0.55, 0.55, -1.6, 0.6, (s, k) => { let c = wood(s*1.1, k, hex('#4a2c18'), 0.22); if (s > 0.85 && s < 0.9 && k > 0.42 && k < 0.47) c = hex('#d6c3a0'); if (s > .1 && s < .9 && k > .62 && k < .9) c = mix(c, hex('#ffd39a'), 0.6 * (1 - Math.abs(s-.5))); return c; }),
+      R(-0.66, 0.66, -1.6, 0.71, () => hex('#2c1a0f')),
+      R(0.8, 1.1, -0.32, 0.08, (s, k) => { if (s > .12 && s < .88 && k > .5 && k < .88) { const cx = Math.floor(s*3/0.76*0.76), cy = Math.floor((k-.5)*4/0.38*0.38); return ((fr((s-.12)/.76*3) > .2) && (fr((k-.5)/.38*4) > .25)) ? hex('#cfd5d8') : hex('#151a1d'); } return mix(hex('#30363a'), hex('#4a5257'), k); }),
+      R(0.78, 1.12, 0.32, 0.55, (s, k) => (s > .2 && s < .8 && k > .2 && k < .8) ? hex('#f4ede1') : hex('#3a2416')),
+      R(-0.98, -0.72, 0.2, 0.5, (s, k) => { const d = Math.hypot(s-.5, k-.5); return d < .38 ? mix(hex('#fff1cf'), hex('#ffb35e'), d*2.4) : hex('#1c1c1c'); }) ] } },
+  hodnik: { W: 1.1, D: 6, F: 1.6, C: 1.0, lampRow: true, amb: 0.35,
+    wall: (f, u, v) => v < -0.75 ? mix(hex('#5c3d27'), hex('#6e4b31'), hash(Math.floor(u*6))) : (Math.abs(v + 0.75) < 0.03 ? hex('#3a2416') : mix(hex('#d8cdbc'), hex('#e6dccb'), 0.5 + 0.5*Math.sin(u*1.3))),
+    floor: (x, z) => { let c = floorWood(z, x, hex('#7a5233')); if (Math.abs(x) < 0.45) c = mix(c, hex('#7a2f22'), 0.75); return c; },
+    ceil: () => hex('#e9e2d6'),
+    open: () => false,
+    decals: {
+      N: [ R(-0.48, 0.48, -1.6, 0.55, (s, k) => { let c = wood(s*0.96, k, hex('#3a2416'), 0.32); if (s > .72 && s < .9 && k > .5 && k < .66) { c = (s > .76 && s < .86 && k > .53 && k < .63) ? hex('#4ad08a') : hex('#16191b'); } if (s > .38 && s < .62 && k > .78 && k < .9) c = hex('#d8b46a'); if (s > .44 && s < .56 && k > .8 && k < .88 && Math.abs(fr((s-.44)/.12*1) - .5) < .14) c = hex('#2a1a0e'); return c; }), R(-0.58, 0.58, -1.6, 0.65, () => hex('#2a1a0e')), R(-1.1, -0.7, 0.1, 0.55, () => hex('#4f7a5a')), R(0.7, 1.1, 0.1, 0.55, (s,k) => mix(hex('#c58b4f'), hex('#e3b27a'), k)) ],
+      W: [ R(-3.2, -2.2, -1.6, 0.55, (s, k) => { let c = wood(s, k, hex('#4b2f1c'), 0.25); if (s > .1 && s < .25 && k > .45 && k < .5) c = hex('#cdbb94'); return c; }), R(1.5, 2.5, -1.6, 0.55, (s, k) => wood(s, k, hex('#4b2f1c'), 0.25)) ],
+      E: [ R(-1.5, -0.4, -0.2, 0.45, (s, k) => { const c = mix(hex('#283f52'), hex('#f0a06a'), ss(.2, .9, 1-k)); return (k < .35) ? mix(hex('#1b2d26'), hex('#30513f'), s) : c; }), R(-1.58, -0.32, -0.28, 0.53, () => hex('#2b1b10')), R(2.2, 3.4, -1.6, 0.55, (s, k) => wood(s, k, hex('#4b2f1c'), 0.25)) ] } },
+  apartma: { W: 3.2, D: 2.6, F: 1.5, C: 1.2, lamp: [0, 1.0, 0.2], li: 3.2, amb: 0.42, sun: true,
+    wall: (f, u, v) => { let c = f === 'W' ? hex('#c9b8a0') : hex('#e5dccd'); return mix(c, [c[0]*.94, c[1]*.94, c[2]*.94], 0.5 + 0.5*Math.sin(u*0.9 + v*0.4)); },
+    floor: (x, z) => { const rug = Math.abs(x) < 1.5 && z > 0.2 && z < 2.1; if (rug) { const e = Math.min(1.5 - Math.abs(x), Math.min(z - 0.2, 2.1 - z)); let c = mix(hex('#b9a58a'), hex('#a89275'), 0.5 + 0.5*Math.sin(x*30)*Math.sin(z*30)); if (e < .1) c = hex('#8e7656'); return c; } return floorWood(x, z, hex('#a0703f')); },
+    ceil: (x, z) => { const d = Math.hypot(x, z - 0.2); if (d < 0.18) return hex('#fff3d6'); return wood(x, z, hex('#c79a68'), 0.3); },
+    open: (f, u, v) => f === 'N' && Math.abs(u) < 1.6 && v > -1.2 && v < 0.95 && !(fr((u + 1.6) / 1.067) < 0.025) && Math.abs(v + 0.15) > 0.025,
+    decals: {
+      N: [ R(-1.7, 1.7, -1.3, 1.05, () => hex('#3a2a1c')), R(-2.7, -2.0, -1.5, -0.2, (s, k) => { if (k < .15) return hex('#5a3a22'); const lf = hash(Math.floor(s*6), Math.floor(k*8)); const cx = Math.abs(s - .5); return (k > .3 && cx < .45 - (k - .3)*0.4) ? mix(hex('#2f5d3a'), hex('#4c8a52'), lf) : null; }) ],
+      E: [
+        R(-1.4, -0.6, -0.63, -0.56, (s) => mix(hex('#101214'), hex('#2a2e31'), fr(s*2) < .5 ? 0.2 : 0.4)),
+        R(-1.4, -0.6, -1.3, -0.75, (s, k) => { if (k > .85) return hex('#c5c9cc'); return mix(hex('#121416'), hex('#2a2e30'), k*0.6 + (s > .45 && s < .55 ? 0 : 0.1)); }),
+        R(0.02, 0.4, -0.56, -0.15, (s, k) => { if (k < .12) return hex('#1a1a1a'); if (s > .3 && s < .7 && k > .2 && k < .45) return hex('#262626'); if (k > .7) return hex('#b02424'); return mix(hex('#c0242a'), hex('#8a1a1e'), s); }),
+        R(0.55, 1.3, -1.45, -0.65, (s, k) => { let c = mix(hex('#d7d9da'), hex('#b8bbbd'), s); if (k > .82 && k < .92 && s > .55 && s < .9) c = hex('#1f3b2c'); if (k > .84 && k < .9 && s > .6 && s < .66) c = hex('#4ad08a'); return c; }),
+        R(-1.8, 1.4, -0.58, -0.52, () => hex('#e8e3da')),
+        R(-1.8, 1.4, -1.5, -0.58, (s, k) => { let c = mix(hex('#355448'), hex('#2a4339'), k); const pz = s * 3.2; if (fr(pz / 0.8) < 0.012) c = hex('#1a2a23'); if (k > .8 && k < .84 && fr(pz / 0.8) > .4 && fr(pz / 0.8) < .6) c = hex('#c8b48a'); if (k < .06) c = hex('#1a2a23'); return c; }),
+        R(-1.8, 1.4, -0.52, 0.15, (s, k) => { let c = hex('#ebe6dc'); if (fr(s*3.2/0.15) < .04 || fr(k*0.67/0.075) < .08) c = hex('#cfc6b6'); return c; }),
+        R(-1.8, 1.4, 0.2, 0.95, (s, k) => { let c = mix(hex('#3e5f52'), hex('#355448'), k); if (fr(s*3.2/0.8) < 0.012) c = hex('#1a2a23'); if (k < .1 && fr(s*3.2/0.8) > .4 && fr(s*3.2/0.8) < .6) c = hex('#c8b48a'); return c; }) ],
+      S: [
+        R(-0.95, 0.95, -0.25, 0.62, (s, k) => { if (s < .02 || s > .98 || k < .03 || k > .97) return hex('#0c0c0c'); const g = mix(hex('#13202d'), hex('#2a4660'), k); return mix(g, hex('#e05a3a'), Math.exp(-((s-.65)**2 + (k-.4)**2)*30)*0.5); }),
+        R(-1.3, 1.3, -0.65, -0.55, () => hex('#5a3a22')),
+        R(-1.6, 1.6, -1.5, -0.85, (s, k) => { let c = mix(hex('#2f4d6b'), hex('#3d6385'), k); if (k > .62) c = mix(c, hex('#4b7499'), .5); if (fr(s*3) < .02 && k > .2) c = hex('#22384f'); if ((s < .06 || s > .94) && k < .95) c = hex('#284460'); if (k < .1) c = hex('#1f1f1f'); const pl = (s > .2 && s < .32 || s > .68 && s < .8) && k > .62 && k < .9; if (pl) c = s < .5 ? hex('#e39a5a') : hex('#e8dfcc'); return c; }),
+        R(2.2, 2.9, -1.5, 0.6, (s, k) => { const sh = Math.floor(k*5); if (fr(k*5) < .08) return hex('#5a3a22'); const b = hash(Math.floor(s*9), sh); return b > .35 ? mix(hex('#7a3a2a'), hex('#2f5d5a'), hash(Math.floor(s*9)+sh*3)) : null; }) ],
+      W: [
+        R(-0.85, 0.45, 0.72, 1.06, (s, k) => { let c = mix(hex('#f6f6f4'), hex('#dcdcd8'), 1-k); if (k < .2) c = hex('#bdbdb8'); if (k < .14 && k > .06 && fr(s*20) < .5) c = hex('#9a9a95'); if (s > .82 && s < .86 && k > .55 && k < .65) c = hex('#3ddc84'); return c; }),
+        R(0.85, 1.85, -1.5, 0.65, (s, k) => { let c = wood(s, k, hex('#ede6da'), 2); if (s > .06 && s < .94 && k > .06 && k < .94 && (fr(s*2) < .04 || Math.abs(k - .5) < .015)) c = hex('#d3c9b8'); if (s > .08 && s < .16 && k > .44 && k < .48) c = hex('#b08a4a'); return c; }),
+        R(0.78, 1.92, -1.5, 0.72, () => hex('#a89070')),
+        R(-1.9, -1.2, -0.22, -0.18, () => hex('#5a3a22')),
+        R(-1.75, -1.35, -0.18, -0.02, (s, k) => { let c = mix(hex('#f2f2f2'), hex('#cfcfcf'), k); if (k > .3 && k < .45 && fr(s*5) < .4) c = hex('#3ddc84'); return c; }),
+        R(-2.4, -1.0, 0.25, 0.75, (s, k) => { if (s < .03 || s > .97 || k < .05 || k > .95) return hex('#2b1b10'); return mix(mix(hex('#f2a072'), hex('#2b3d6e'), k), hex('#d9c9c6'), (k < .55 - 0.25*Math.sin(s*6)) ? 0.5 : 0); }) ] } }
+};
+
+function paintRoom(rm, dx, dy, dz) {
+  const tx = rm.W / Math.abs(dx || 1e-9), tz = rm.D / Math.abs(dz || 1e-9), ty = dy > 0 ? rm.C / dy : rm.F / -(dy || -1e-9);
+  const tt = Math.min(tx, ty, tz);
+  const x = dx*tt, y = dy*tt, z = dz*tt;
+  let face, u, v, c = null, emis = false;
+  if (tt === tx) { face = dx > 0 ? 'E' : 'W'; u = z; v = y; }
+  else if (tt === tz) { face = dz > 0 ? 'S' : 'N'; u = x; v = y; }
+  else { face = dy > 0 ? 'C' : 'F'; u = x; v = z; }
+  if (face === 'F') c = rm.floor(x, z);
+  else if (face === 'C') { c = rm.ceil(x, z); if (rm.lampRow && Math.abs(x) < 0.12 && Math.abs(fr((z + 0.75) / 1.5) - 0.5) < 0.06) { c = hex('#fff3d6'); emis = true; } if (rm.lamp && Math.hypot(x - rm.lamp[0], z - rm.lamp[2]) < 0.18) emis = true; }
+  else {
+    if (rm.open(face, u, v)) return outdoor(dx, dy, dz, {});
+    const list = rm.decals[face] || [];
+    for (const d of list) if (u >= d.x0 && u <= d.x1 && v >= d.y0 && v <= d.y1) { const r = d.f((u - d.x0) / (d.x1 - d.x0), (v - d.y0) / (d.y1 - d.y0)); if (r) { c = r; break; } }
+    if (!c) c = rm.wall(face, u, v);
+    if (face === 'S' && c && rm.decals.S && u > -0.95 && u < 0.95 && v > -0.25 && v < 0.62) emis = true;
+  }
+  if (emis) return c;
+  // lighting
+  let L = rm.amb;
+  if (rm.lamp) { const d2 = (x - rm.lamp[0])**2 + (y - rm.lamp[1])**2 + (z - rm.lamp[2])**2; L += rm.li / (1 + d2 * 0.9); }
+  if (rm.lampRow) { const nz = Math.round((z + 0.75) / 1.5) * 1.5 - 0.75; const d2 = x*x + (y - 1)**2 + (z - nz)**2; L += 1.1 / (1 + d2 * 1.4); }
+  if (rm.sun) L += 0.55 * Math.exp(-((z + 2.6)**2) * 0.35) * ss(-1.6, 1.6, -Math.abs(x) + 1.8);
+  // ambient occlusion near edges
+  let e;
+  if (face === 'F' || face === 'C') e = Math.min(rm.W - Math.abs(x), rm.D - Math.abs(z));
+  else e = Math.min((face === 'E' || face === 'W' ? rm.D : rm.W) - Math.abs(u), v + rm.F, rm.C - v);
+  L *= 0.62 + 0.38 * ss(0, 0.55, e);
+  const warm = [1.06, 0.97, 0.86];
+  return [c[0]*L*warm[0], c[1]*L*warm[1], c[2]*L*warm[2]];
+}
+
+const texCache = {}, hqCache = {};
+const loadImg = src => new Promise((res, rej) => { const im = new Image(); im.onload = () => res(im); im.onerror = rej; im.src = src; });
+function getTexture(scene) { const k = scene.img; if (hqCache[k]) return Promise.resolve(hqCache[k]); if (texCache[k]) return Promise.resolve(texCache[k]); return loadImg(scene.lq || scene.img).then(im => texCache[k] = im); }
+function upgradeTex(scene) { const k = scene.img; if (hqCache[k] || !scene.lq) return Promise.resolve(hqCache[k] || null); return loadImg(scene.img).then(im => hqCache[k] = im).catch(() => null); }
+
+/* ================= WebGL equirectangular viewer ================= */
+const VS = 'attribute vec2 p;varying vec2 v;void main(){v=p;gl_Position=vec4(p,0.,1.);}';
+const FS = `precision highp float;varying vec2 v;uniform sampler2D T;uniform vec4 cam;uniform float fade;
+void main(){float t=tan(cam.z*.5);vec3 d=normalize(vec3(v.x*cam.w*t,v.y*t,-1.));
+float cp=cos(cam.y),sp=sin(cam.y),cy=cos(cam.x),sy=sin(cam.x);
+float y1=d.y*cp-d.z*sp,z1=d.y*sp+d.z*cp;float x2=d.x*cy-z1*sy,z2=d.x*sy+z1*cy;
+float lon=atan(x2,-z2),lat=asin(clamp(y1,-1.,1.));
+vec3 c=texture2D(T,vec2(.5+lon/6.2831853,.5-lat/3.14159265)).rgb;
+float vg=1.-.28*dot(v*.75,v*.75);gl_FragColor=vec4(c*vg*fade,1.);}`;
+
+class Viewer {
+  constructor(el, opt = {}) {
+    this.el = el; this.opt = opt; this.yaw = 0; this.pitch = 0; this.fov = 80; this.auto = true; this.fade = 1; this.hs = [];
+    el.innerHTML = `<canvas></canvas><div class="hsl"></div><div class="edx"></div><div class="vhint">${svg('hand', 1.8)}<span></span></div>
+      <div class="vload"><i><b></b></i><span>360°</span></div><div class="vfade"></div>
+      <div class="edpanel"><b>${esc(U('edit'))}</b> · <span class="ey"></span><div class="eh" style="opacity:.75"></div><pre></pre><button class="ecp">${esc(U('copyCode'))}</button></div>
+      <div class="vbar"><div class="vtitle"><b></b><small></small></div><button class="vbtn gy" aria-label="Gyro">${svg('gyro')}</button><button class="vbtn fs" aria-label="Fullscreen">${svg('full')}</button></div>`;
+    this.cv = el.querySelector('canvas'); this.layer = el.querySelector('.hsl');
+    const gl = this.gl = this.cv.getContext('webgl', { antialias: false, preserveDrawingBuffer: true });
+    if (!gl) { el.querySelector('.vload span').textContent = 'WebGL ✕'; return; }
+    const sh = (ty, src) => { const s = gl.createShader(ty); gl.shaderSource(s, src); gl.compileShader(s); return s; };
+    const pr = this.pr = gl.createProgram(); gl.attachShader(pr, sh(gl.VERTEX_SHADER, VS)); gl.attachShader(pr, sh(gl.FRAGMENT_SHADER, FS)); gl.linkProgram(pr); gl.useProgram(pr);
+    gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer()); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1,-1,1,-1,-1,1,1,1]), gl.STATIC_DRAW);
+    const loc = gl.getAttribLocation(pr, 'p'); gl.enableVertexAttribArray(loc); gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0);
+    this.uCam = gl.getUniformLocation(pr, 'cam'); this.uFade = gl.getUniformLocation(pr, 'fade');
+    this.tex = gl.createTexture(); gl.bindTexture(gl.TEXTURE_2D, this.tex);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
+    this.bind(); this.ro = new ResizeObserver(() => this.resize()); this.ro.observe(el);
+    this.loop = this.loop.bind(this); requestAnimationFrame(this.loop);
+  }
+  bind() {
+    const el = this.el, cv = this.cv; let pts = new Map(), last = null, moved = 0, pinch0 = 0, fov0 = 80;
+    cv.addEventListener('pointerdown', e => { cv.setPointerCapture(e.pointerId); pts.set(e.pointerId, [e.clientX, e.clientY]); last = [e.clientX, e.clientY]; moved = 0; this.stopAuto(); if (pts.size === 2) { const [a, b] = [...pts.values()]; pinch0 = Math.hypot(a[0]-b[0], a[1]-b[1]); fov0 = this.fov; } });
+    cv.addEventListener('pointermove', e => { if (!pts.has(e.pointerId)) return; pts.set(e.pointerId, [e.clientX, e.clientY]);
+      if (pts.size === 2) { const [a, b] = [...pts.values()]; const d = Math.hypot(a[0]-b[0], a[1]-b[1]); this.fov = cl(fov0 * pinch0 / d, 35, 100); moved = 99; this.dirty = true; return; }
+      const dx = e.clientX - last[0], dy = e.clientY - last[1]; last = [e.clientX, e.clientY]; moved += Math.abs(dx) + Math.abs(dy);
+      const k = this.fov / cv.clientHeight; this.yaw -= dx * k; this.pitch = cl(this.pitch + dy * k, -85, 85); this.vy = -dx * k; this.dirty = true; });
+    const up = e => { pts.delete(e.pointerId); if (moved < 6 && editMode) this.pick(e); };
+    cv.addEventListener('pointerup', up); cv.addEventListener('pointercancel', e => pts.delete(e.pointerId));
+    cv.addEventListener('wheel', e => { e.preventDefault(); this.fov = cl(this.fov + e.deltaY * 0.05, 35, 100); this.dirty = true; this.stopAuto(); }, { passive: false });
+    el.querySelector('.fs').onclick = async () => { try { if (document.fullscreenElement) await document.exitFullscreen(); else await el.requestFullscreen(); } catch (e) { toast('⛶'); } };
+    el.querySelector('.gy').onclick = () => this.gyro();
+    el.querySelector('.ecp').onclick = () => copy(el.querySelector('pre').textContent);
+    el.tabIndex = 0;
+    el.addEventListener('keydown', e => { const m = { ArrowLeft: [-5, 0], ArrowRight: [5, 0], ArrowUp: [0, 4], ArrowDown: [0, -4] }[e.key]; if (m) { e.preventDefault(); this.stopAuto(); this.yaw += m[0]; this.pitch = cl(this.pitch + m[1], -85, 85); this.dirty = true; } });
+  }
+  gyro() {
+    const on = ev => { if (ev.alpha == null) return; this.stopAuto(); this.got = true; if (this.g0 == null) this.g0 = ev.alpha + this.yaw; this.yaw = this.g0 - ev.alpha; this.pitch = cl((ev.beta || 0) - 90, -85, 85); this.dirty = true; };
+    const go = () => { window.addEventListener('deviceorientation', on); setTimeout(() => { if (!this.got) toast(U('gyro')); }, 1200); };
+    try { if (window.DeviceOrientationEvent && DeviceOrientationEvent.requestPermission) DeviceOrientationEvent.requestPermission().then(s => s === 'granted' ? go() : toast(U('gyro'))).catch(() => toast(U('gyro'))); else go(); } catch (e) { toast(U('gyro')); }
+  }
+  stopAuto() { if (this.auto) { this.auto = false; const h = this.el.querySelector('.vhint'); h.style.opacity = 0; } }
+  resize() { const r = window.devicePixelRatio > 1 ? Math.min(2, window.devicePixelRatio) : 1; this.cv.width = this.el.clientWidth * r; this.cv.height = this.el.clientHeight * r; this.dirty = true; }
+  async load(id, keepView) {
+    const sc = C.scenes[id]; this.id = id; this.sc = sc;
+    const ld = this.el.querySelector('.vload'), bar = ld.querySelector('b');
+    const cached = texCache[sc.img] || hqCache[sc.img];
+    if (!cached) { ld.style.opacity = 1; }
+    bar.style.width = '60%'; const tex = await getTexture(sc);
+    if (this.id !== id) return;
+    ld.style.opacity = 0;
+    const gl = this.gl; if (!gl) return;
+    gl.bindTexture(gl.TEXTURE_2D, this.tex); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGB, gl.RGB, gl.UNSIGNED_BYTE, tex);
+    if (!keepView) { this.yaw = sc.yaw || 0; this.pitch = sc.pitch || 0; this.fov = 80; }
+    this.texReady = true; this.buildHs(); this.labels(); this.dirty = true;
+    this.opt.onScene && this.opt.onScene(id);
+    upgradeTex(sc).then(hq => { if (hq && this.id === id && this.gl) { gl.bindTexture(gl.TEXTURE_2D, this.tex); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGB, gl.RGB, gl.UNSIGNED_BYTE, hq); this.dirty = true; } });
+  }
+  labels() {
+    if (!this.sc) return;
+    this.el.querySelector('.vtitle b').textContent = t(this.sc.title);
+    this.el.querySelector('.vtitle small').textContent = t(this.sc.hint);
+    this.el.querySelector('.vhint span').textContent = U('drag');
+    this.el.querySelector('.ecp').textContent = U('copyCode');
+    this.el.querySelector('.eh').textContent = U('editHelp');
+    this.hs.forEach(h => h.el.querySelector('.lbl').textContent = t(h.d.title));
+  }
+  buildHs() {
+    this.layer.innerHTML = ''; this.hs = [];
+    (this.sc.hotspots || []).forEach(d => {
+      const b = document.createElement('button'); b.className = 'hs ' + d.type; b.setAttribute('aria-label', t(d.title));
+      b.innerHTML = `<span class="dot">${svg(d.type === 'nav' ? 'arrow' : (d.icon || (d.code ? 'key' : 'i')), 2.4)}</span><span class="lbl"></span>`;
+      b.onclick = e => { e.stopPropagation(); buzz(12); this.opt.onHotspot && this.opt.onHotspot(d, this); };
+      this.layer.appendChild(b); this.hs.push({ d, el: b });
+    });
+    this.labels();
+  }
+  project(yawD, pitchD) {
+    const h = yawD * D2R, q = pitchD * D2R, dx = Math.cos(q) * Math.sin(h), dy = Math.sin(q), dz = -Math.cos(q) * Math.cos(h);
+    const cy = Math.cos(this.yaw * D2R), sy = Math.sin(this.yaw * D2R), cp = Math.cos(this.pitch * D2R), sp = Math.sin(this.pitch * D2R);
+    const x1 = dx * cy + dz * sy, z1 = -dx * sy + dz * cy; const y0 = dy * cp + z1 * sp, z0 = -dy * sp + z1 * cp;
+    if (z0 > -0.05) return null;
+    const tn = Math.tan(this.fov * D2R / 2), W = this.el.clientWidth, H = this.el.clientHeight, a = W / H;
+    return [(x1 / -z0 / (a * tn) * 0.5 + 0.5) * W, (0.5 - y0 / -z0 / tn * 0.5) * H];
+  }
+  unproject(px, py) {
+    const W = this.el.clientWidth, H = this.el.clientHeight, a = W / H, tn = Math.tan(this.fov * D2R / 2);
+    let x = (px / W * 2 - 1) * a * tn, y = (1 - py / H * 2) * tn, z = -1; const n = Math.hypot(x, y, z); x /= n; y /= n; z /= n;
+    const cp = Math.cos(this.pitch * D2R), sp = Math.sin(this.pitch * D2R), cy = Math.cos(this.yaw * D2R), sy = Math.sin(this.yaw * D2R);
+    const y1 = y * cp - z * sp, z1 = y * sp + z * cp, x2 = x * cy - z1 * sy, z2 = x * sy + z1 * cy;
+    return [Math.atan2(x2, -z2) / D2R, Math.asin(cl(y1, -1, 1)) / D2R];
+  }
+  pick(e) {
+    const r = this.el.getBoundingClientRect(); const [y, p] = this.unproject(e.clientX - r.left, e.clientY - r.top);
+    this.mark = [y, p]; this.edUpdate(y, p);
+  }
+  edUpdate(y, p) {
+    const n = v => Math.round(v * 10) / 10;
+    const yy = n(((y + 540) % 360) - 180), pp = n(p);
+    this.el.querySelector('.ey').textContent = `yaw ${yy}° · pitch ${pp}°`;
+    this.el.querySelector('pre').textContent = `{ type:"info", yaw:${yy}, pitch:${pp}, title:{sl:"",en:"",de:"",it:""}, text:{sl:""} },`;
+  }
+  flyTo(yawD, pitchD, fov = 60, ms = 900) {
+    this.stopAuto(); const y0 = this.yaw, p0 = this.pitch, f0 = this.fov; let dy = ((yawD - y0) % 360 + 540) % 360 - 180;
+    const t0 = performance.now(); return new Promise(res => { this.anim = now => { const k = cl((now - t0) / ms), e = k < .5 ? 4*k*k*k : 1 - (-2*k + 2)**3 / 2; this.yaw = y0 + dy * e; this.pitch = p0 + (pitchD - p0) * e; this.fov = f0 + (fov - f0) * e; this.dirty = true; if (k >= 1) { this.anim = null; res(); } }; });
+  }
+  loop(now) {
+    requestAnimationFrame(this.loop);
+    if (!this.gl || !this.texReady || this.el.offsetParent === null) return;
+    if (this.anim) this.anim(now);
+    if (this.auto) { this.yaw += 0.045; this.dirty = true; }
+    else if (Math.abs(this.vy || 0) > 0.01 && !this.anim) { this.yaw += this.vy; this.vy *= 0.92; this.dirty = true; }
+    if (!this.dirty) return; this.dirty = false;
+    const gl = this.gl; gl.viewport(0, 0, this.cv.width, this.cv.height);
+    gl.uniform4f(this.uCam, this.yaw * D2R, this.pitch * D2R, this.fov * D2R, this.cv.width / this.cv.height); gl.uniform1f(this.uFade, this.fade);
+    gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
+    for (const h of this.hs) { const p = this.project(h.d.yaw, h.d.pitch); if (!p) { h.el.style.display = 'none'; continue; } h.el.style.display = ''; h.el.style.transform = `translate(${p[0]}px,${p[1]}px)`; const flip = p[0] > this.el.clientWidth * 0.6; const l = h.el.querySelector('.lbl'); l.style.left = flip ? 'auto' : '24px'; l.style.right = flip ? '24px' : 'auto'; }
+    this.el.classList.toggle('edit', editMode);
+    if (editMode) { if (!this.mark) this.edUpdate(this.yaw, this.pitch); else { let m = this.layer.querySelector('.edmark'); if (!m) { m = document.createElement('div'); m.className = 'edmark'; this.layer.appendChild(m); } const p = this.project(this.mark[0], this.mark[1]); m.style.display = p ? '' : 'none'; if (p) { m.style.left = p[0] + 'px'; m.style.top = p[1] + 'px'; } } }
+  }
+}
+
+/* ================= UI ================= */
+const toastEl = $('#toast'); let tt0;
+function toast(m) { toastEl.textContent = m; toastEl.classList.add('on'); clearTimeout(tt0); tt0 = setTimeout(() => toastEl.classList.remove('on'), 1800); }
+async function copy(txt, btn) {
+  let ok = false; try { await navigator.clipboard.writeText(txt); ok = true; } catch (e) { try { const ta = document.createElement('textarea'); ta.value = txt; document.body.appendChild(ta); ta.select(); ok = document.execCommand('copy'); ta.remove(); } catch (e2) {} }
+  buzz(20); toast(ok ? U('copied') + ' ✓' : txt);
+  if (btn) { const o = btn.innerHTML; btn.classList.add('copied'); btn.innerHTML = svg('check', 2.6) + esc(U('copied')); setTimeout(() => { btn.classList.remove('copied'); btn.innerHTML = o; }, 1600); }
+}
+const waLink = m => `https://wa.me/${P.whatsapp}?text=${encodeURIComponent(m)}`;
+const mailLink = (s, m) => `mailto:${P.email}?subject=${encodeURIComponent(s)}&body=${encodeURIComponent(m)}`;
+
+const sheet = $('#sheet'), scrim = $('#scrim'), sb = $('#sb');
+function openSheet(html, after) { sb.innerHTML = html; sheet.classList.add('on'); scrim.classList.add('on'); sheet.scrollTop = 0; after && after(sb); }
+function closeSheet() { sheet.classList.remove('on'); scrim.classList.remove('on'); }
+scrim.onclick = closeSheet; $('#sx').onclick = closeSheet;
+document.addEventListener('keydown', e => { if (e.key === 'Escape') closeSheet(); });
+const sendActs = (msg, subj) => `<div class="msg">${esc(msg)}</div><div class="acts"><a class="btn wa full" href="${esc(waLink(msg))}" target="_blank" rel="noopener">${svg('wa')}${esc(U('wa'))}</a><a class="btn full" href="${esc(mailLink(subj, msg))}">${svg('mail')}${esc(U('mail'))}</a><button class="btn full cpm">${svg('copy')}${esc(U('copyMsg'))}</button><p class="note" style="margin:0;text-align:center">${esc(U('mailAt'))} ${esc(P.email)} · WhatsApp +${esc(P.whatsapp)}</p></div>`;
+
+/* tabs */
+const TABS = [['arrive', 't-arrive'], ['home', 't-home'], ['extra', 't-extra'], ['guide', 't-guide'], ['leave', 't-leave']];
+let tab = 0;
+function renderTabs() { $('#tabs').innerHTML = TABS.map((x, i) => `<button class="${i === tab ? 'on' : ''}" data-i="${i}">${svg(x[0])}<span>${esc(U('tabs')[i])}</span></button>`).join(''); }
+$('#tabs').onclick = e => { const b = e.target.closest('button'); if (b) go(+b.dataset.i); };
+function go(i) { tab = i; buzz(8); document.querySelectorAll('.tab').forEach((s, k) => s.classList.toggle('on', k === i)); renderTabs(); $('#main').scrollTop = 0; if (i === 1) ensureV2(); [v1, v2].forEach(v => v && (v.dirty = true)); }
+
+/* langs */
+function renderLangs() { const LO = window.I18N_ORDER || ['sl','hr','en','de','it','es','fr']; $('#langs').innerHTML = LO.map(l => { const N = window.I18N ? window.I18N[l].name : l; return `<button class="${l === lang ? 'on' : ''}" data-l="${l}" aria-label="${N}" title="${N}">${window.I18N ? '<i>' + window.I18N[l].flag + '</i>' : l.toUpperCase()}</button>`; }).join(''); }
+$('#langs').onclick = e => { const b = e.target.closest('button'); if (!b) return; lang = b.dataset.l; store.set('lang', lang); try { localStorage.setItem('s360land_lang', lang); } catch (er) {} document.documentElement.lang = lang; buzz(8); renderAll(); };
+
+/* hotspot behaviour */
+function onHotspot(d, v) {
+  if (d.type === 'nav') {
+    if (d.to === '@home') { go(1); return; }
+    v.flyTo(d.yaw, d.pitch, 45, 650).then(async () => { const f = v.el.querySelector('.vfade'); f.classList.add('on'); await new Promise(r => setTimeout(r, 330)); await v.load(d.to); v.fov = 95; f.classList.remove('on'); v.flyTo(v.yaw, v.pitch, 80, 700); });
+    return;
+  }
+  v.flyTo(d.yaw, Math.max(-30, d.pitch), 62, 600);
+  infoSheet(d);
+}
+function infoSheet(d) {
+  if (d.wifi) return wifiSheet();
+  let h = `<h3>${esc(t(d.title))}</h3>`;
+  if (d.code) { const c = C.codes[d.code]; h += `<div class="code" style="margin:10px 0"><div><small>${esc(t(c.label))}</small><strong>${esc(c.code)}</strong></div><button class="btn em cpc">${svg('copy')}${esc(U('copy'))}</button></div>`; }
+  if (d.text) h += `<p style="margin:6px 0 0;font-size:15.5px">${esc(t(d.text))}</p>`;
+  if (d.steps) h += `<ol>${t(d.steps).map(s => `<li>${esc(s)}</li>`).join('')}</ol>`;
+  if (d.pro) h += `<div class="pro">${svg('sun', 1.8).replace('<svg', '<svg style="flex:none;width:20px;height:20px;color:#ffb37d"')}<span>${esc(t(d.pro))}</span></div>`;
+  openSheet(h, el => { const b = el.querySelector('.cpc'); if (b) b.onclick = () => copy(C.codes[d.code].code, b); });
+}
+function wifiSheet() {
+  openSheet(`<h3>Wi-Fi</h3><div class="card wifi" style="margin-top:10px"><div class="ring">${svg('wifi', 2)}</div><div><small>${esc(U('wfN'))}</small><b>${esc(C.wifi.ssid)}</b><small style="margin-top:6px">${esc(U('wfP'))}</small><b>${esc(C.wifi.pass)}</b></div></div><div class="acts"><button class="btn em full cpw">${svg('copy')}${esc(U('wfBtn'))}</button></div>`, el => { const b = el.querySelector('.cpw'); b.onclick = () => copy(C.wifi.pass, b); });
+}
+
+/* viewer 1 (arrival) */
+let curStep = 0;
+const v1 = new Viewer($('#v1'), { onHotspot, onScene: id => { const i = C.arrival.indexOf(id); if (i >= 0) { curStep = i; renderSteps(); } } });
+function renderSteps() { $('#steps').innerHTML = C.arrival.map((id, i) => `<button class="${i === curStep ? 'on' : i < curStep ? 'done' : ''}" data-id="${id}"><i>${i < curStep ? '✓' : i + 1}</i>${esc(t(C.scenes[id].title))}</button>`).join(''); }
+$('#steps').onclick = e => { const b = e.target.closest('button'); if (b && b.dataset.id !== v1.id) { const f = v1.el.querySelector('.vfade'); f.classList.add('on'); setTimeout(() => v1.load(b.dataset.id).then(() => f.classList.remove('on')), 300); } };
+
+let v2 = null;
+function ensureV2() { if (!v2) { v2 = new Viewer($('#v2'), { onHotspot }); v2.load(homeId); } }
+
+/* render all text */
+function renderAll() {
+  renderLangs(); renderTabs();
+  $('#logo').innerHTML = window.brandLogoHTML; if (document.querySelector('#raxB')) $('#raxB').innerHTML = window.rxBanner(lang);
+  $('#inK').textContent = U('introK'); $('#inH').textContent = fill(U('introH'), { guest: P.guest }); $('#inP').textContent = fill(U('introP'), { name: P.name });
+  $('#inAv').textContent = P.host[0]; $('#inHost').textContent = P.host; $('#inRole').textContent = `${U('host')} · ${P.name}`; $('#inGo').textContent = U('go');
+  $('#welcomeH').textContent = U('welcomeH'); $('#welcomeP').textContent = U('welcomeP');
+  $('#codesH').textContent = U('codesH'); $('#codesP').textContent = U('codesP');
+  $('#codes').innerHTML = C.codes.map((c, i) => `<div class="code"><div><small>${esc(t(c.label))}</small><strong>${esc(c.code)}</strong></div><button class="btn" data-c="${i}">${svg('copy')}${esc(U('copy'))}</button></div>`).join('');
+  $('#ciL').textContent = U('ci'); $('#ciV').textContent = P.checkIn; $('#coL').textContent = U('co'); $('#coV').textContent = P.checkOut;
+  $('#pcH').textContent = U('pcH'); $('#pcP').textContent = U('pcP'); $('#pcBtn').textContent = U('pcBtn');
+  $('#homeH').textContent = U('homeH'); $('#homeP').textContent = U('homeP');
+  $('#devs').innerHTML = C.scenes.apartma.hotspots.map((h, i) => h.type !== 'info' ? '' : `<button class="dev" data-i="${i}">${svg(h.icon || 'i', 1.8)}<span>${esc(t(h.title))}</span></button>`).join('');
+  $('#wfN').textContent = U('wfN'); $('#wfS').textContent = C.wifi.ssid; $('#wfP').textContent = U('wfP'); $('#wfV').textContent = C.wifi.pass; $('#wfBtn').textContent = U('wfBtn');
+  $('#exH').textContent = U('exH'); $('#exP').textContent = U('exP'); $('#exOwner').textContent = U('exOwner');
+  $('#offers').innerHTML = C.upsell.map((o, i) => `<div class="card offer"><div class="art">${ART[o.art] || ''}</div><div><h3>${esc(t(o.title))}</h3><p>${esc(t(o.text))}</p><div class="row"><span class="price">${esc(o.price)} €</span><button class="btn em" data-o="${i}">${esc(U('order'))}</button></div></div></div>`).join('');
+  $('#gdH').textContent = U('gdH'); $('#gdP').textContent = U('gdP'); renderGuide();
+  $('#lvH').textContent = U('lvH'); $('#lvP').textContent = U('lvP'); renderChecks(); renderRate(); tick();
+  $('#sample').textContent = U('sample');
+  renderSteps(); v1.labels(); v2 && v2.labels(); renderPick();
+}
+
+$('#codes').onclick = e => { const b = e.target.closest('button'); if (b) copy(C.codes[b.dataset.c].code, b); };
+$('#wfBtn').onclick = e => copy(C.wifi.pass, e.currentTarget);
+$('#devs').onclick = e => { const b = e.target.closest('button'); if (!b) return; const d = C.scenes.apartma.hotspots[b.dataset.i]; ensureV2(); if (variant === 'real') { infoSheet(d); return; } v2.el.scrollIntoView({ behavior: 'smooth', block: 'center' }); v2.hs.forEach(h => h.el.classList.toggle('hl', h.d === d)); onHotspot(d, v2); };
+
+/* pre-arrival registration (eTurizem) */
+$('#pcBtn').onclick = () => {
+  let n = 1;
+  const guestHtml = i => `<div class="guest"><h4>${esc(U('guestN'))} ${i}</h4><div class="g2"><div class="fld"><label>${esc(U('fn'))}</label><input name="fn" autocomplete="given-name"></div><div class="fld"><label>${esc(U('ln'))}</label><input name="ln" autocomplete="family-name"></div></div><div class="g2"><div class="fld"><label>${esc(U('bd'))}</label><input name="bd" type="date"></div><div class="fld"><label>${esc(U('cit'))}</label><input name="cit" list="ctry"></div></div><div class="fld"><label>${esc(U('doc'))}</label><input name="doc"></div></div>`;
+  openSheet(`<h3>${esc(U('pcH'))}</h3><p class="note" style="margin:0">${esc(U('privacy'))}</p><datalist id="ctry"><option>Slovenija</option><option>Deutschland</option><option>Österreich</option><option>Italia</option><option>Hrvatska</option><option>United Kingdom</option></datalist><div id="gs">${guestHtml(1)}</div><button class="btn full" id="addG" style="margin-top:10px">${esc(U('add'))}</button><p class="note" style="margin:14px 0 0;font-weight:700">${esc(U('preview'))}</p><div id="rgOut"></div>`, el => {
+    const upd = () => { const gs = [...el.querySelectorAll('.guest')].map((g, i) => { const v = k => g.querySelector(`[name=${k}]`).value.trim() || '—'; return `${i + 1}. ${v('fn')} ${v('ln')}, ${v('bd')}, ${v('cit')}, ${v('doc')}`; }); const subj = fill(U('regMsg'), { unit: P.unit, name: P.name }); const msg = subj + '\n' + gs.join('\n'); el.querySelector('#rgOut').innerHTML = sendActs(msg, subj); el.querySelector('.cpm').onclick = e => copy(msg, e.currentTarget); };
+    el.addEventListener('input', upd); el.querySelector('#addG').onclick = () => { n++; el.querySelector('#gs').insertAdjacentHTML('beforeend', guestHtml(n)); upd(); }; upd();
+  });
+};
+
+/* upsell */
+const ART = {
+  moon: '<svg viewBox="0 0 96 96"><defs><linearGradient id="am" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1b2b5a"/><stop offset="1" stop-color="#5a3a6a"/></linearGradient></defs><rect width="96" height="96" fill="url(#am)"/><circle cx="60" cy="32" r="16" fill="#fff1d0"/><circle cx="67" cy="27" r="14" fill="#24356a"/><path d="M0 74l20-14 16 10 22-18 38 26v18H0z" fill="#132235"/><rect x="18" y="62" width="30" height="20" rx="3" fill="#3a2416"/><rect x="22" y="66" width="10" height="8" fill="#ffb35e"/></svg>',
+  sun: '<svg viewBox="0 0 96 96"><defs><linearGradient id="as" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffcf7a"/><stop offset="1" stop-color="#ff7a45"/></linearGradient></defs><rect width="96" height="96" fill="url(#as)"/><circle cx="48" cy="56" r="20" fill="#fff4d8"/><path d="M0 66l24-14 18 10 20-16 34 22v28H0z" fill="#2f4d3c"/><path d="M0 80l30-8 30 6 36-6v24H0z" fill="#1d3328"/></svg>',
+  basket: '<svg viewBox="0 0 96 96"><rect width="96" height="96" fill="#e9d9bf"/><circle cx="34" cy="44" r="10" fill="#fff8ec"/><circle cx="34" cy="44" r="4.5" fill="#ffb02e"/><ellipse cx="60" cy="42" rx="14" ry="10" fill="#c98a4a"/><path d="M50 40h20" stroke="#a86a32" stroke-width="2"/><rect x="40" y="30" width="10" height="16" rx="3" fill="#e2a12c"/><path d="M14 52h68l-8 30H22z" fill="#8a5a2e"/><path d="M18 60h60M20 68h56M22 76h52" stroke="#6a421f" stroke-width="2"/><path d="M26 52q22-30 44 0" fill="none" stroke="#6a421f" stroke-width="4"/></svg>',
+  sauna: '<svg viewBox="0 0 96 96"><rect width="96" height="96" fill="#5a3520"/><path d="M0 70h96M0 50h96M0 30h96" stroke="#4a2a18" stroke-width="2"/><rect x="0" y="62" width="96" height="10" fill="#c58a52"/><rect x="58" y="70" width="24" height="18" rx="2" fill="#2a2a2a"/><circle cx="64" cy="68" r="3" fill="#888"/><circle cx="72" cy="67" r="3.5" fill="#777"/><path d="M30 46c-4-6 4-8 0-14M42 44c-4-6 4-8 0-14M54 46c-4-6 4-8 0-14" stroke="#fff6" stroke-width="3" fill="none" stroke-linecap="round"/></svg>',
+  bike: '<svg viewBox="0 0 96 96"><defs><linearGradient id="ab" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8fc7e8"/><stop offset="1" stop-color="#3d7fa8"/></linearGradient></defs><rect width="96" height="96" fill="url(#ab)"/><path d="M0 50l18-12 14 8 22-20 42 30v40H0z" fill="#2f5d4a"/><rect y="64" width="96" height="32" fill="#2a6b8f"/><g stroke="#ff7a45" stroke-width="3.5" fill="none" stroke-linecap="round"><circle cx="30" cy="72" r="10"/><circle cx="66" cy="72" r="10"/><path d="M30 72l12-16h16l8 16M42 56l6 16h18M56 50h6"/></g></svg>'
+};
+$('#offers').onclick = e => {
+  const b = e.target.closest('button[data-o]'); if (!b) return; const o = C.upsell[b.dataset.o]; buzz(15);
+  const td = new Date(); const ds = `${td.getFullYear()}-${String(td.getMonth() + 1).padStart(2, '0')}-${String(td.getDate()).padStart(2, '0')}`;
+  openSheet(`<div class="art" style="height:120px;border-radius:18px;overflow:hidden;margin:4px 0 12px">${(ART[o.art] || '').replace('viewBox="0 0 96 96"', 'viewBox="0 18 96 60" preserveAspectRatio="xMidYMid slice" style="width:100%;height:100%"')}</div><h3>${esc(t(o.title))}</h3><p class="note" style="margin:0">${esc(t(o.text))}</p><div class="price" style="margin-top:6px;font-size:26px">${esc(o.price)} €</div>
+    <div class="g2"><div class="fld"><label>${esc(U('unit'))}</label><input name="u" value="${esc(P.unit)}"></div><div class="fld"><label>${esc(U('date'))}</label><input name="d" type="date" value="${ds}"></div></div>
+    <div class="g2"><div class="fld"><label>${esc(U('time'))}</label><input name="t" type="time" value="${o.id === 'late' ? '13:00' : o.id === 'early' ? '12:00' : o.id === 'breakfast' ? '08:00' : '18:00'}"></div><div class="fld"><label>${esc(U('noteF'))}</label><input name="n"></div></div>
+    <p class="note" style="margin:14px 0 0;font-weight:700">${esc(U('preview'))}</p><div id="oOut"></div>`, el => {
+    const upd = () => { const v = k => el.querySelector(`[name=${k}]`).value.trim(); const note = v('n') ? ' ' + v('n') + '.' : ''; const msg = fill(U('orderMsg'), { unit: v('u') || P.unit, item: t(o.title), price: o.price, date: v('d'), time: v('t'), note });
+      let h = sendActs(msg, t(o.title)); if (C.orderMode !== 'whatsapp') h = `<div class="acts" style="margin-top:12px"><a class="btn em full" href="${esc(C.payLink)}" target="_blank" rel="noopener">${svg('card')}${esc(U('pay'))} · ${esc(o.price)} €</a></div>` + h;
+      el.querySelector('#oOut').innerHTML = h; el.querySelector('.cpm').onclick = e => copy(msg, e.currentTarget); };
+    el.addEventListener('input', upd); upd(); });
+};
+
+/* guide */
+let cat = 'all';
+const PH = {
+  food: ['#c8602c', '#f6c27a'], pizza: ['#b4452a', '#f5b56a'], falls: ['#0e6f86', '#8fe0e8'], lake: ['#0f6f8a', '#f3c98a'], shop: ['#5b8f6a', '#f0dca0'], mtn: ['#14598b', '#9fd8ee']
+};
+function phArt(k, i) { const [a, b] = PH[k] || PH.lake; return `<svg viewBox="0 0 400 92" preserveAspectRatio="xMidYMid slice"><defs><linearGradient id="g${i}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${b}"/><stop offset=".55" stop-color="${b}"/><stop offset=".56" stop-color="${a}"/><stop offset="1" stop-color="${a}"/></linearGradient></defs><rect width="400" height="92" fill="url(#g${i})"/><circle cx="${300 - i * 31 % 180}" cy="30" r="13" fill="#fff" opacity=".55"/><path d="M0 51 L50 44 L90 50 L150 40 L200 51 L260 46 L330 52 L400 45 V54 H0Z" fill="#2f5b52" opacity=".55"/><path d="M0 66 Q50 60 100 66 T200 66 T300 66 T400 66 V92 H0Z" fill="#fff" opacity=".13"/><path d="M0 78 Q60 72 120 78 T240 78 T360 78 T480 78 V92 H0Z" fill="#fff" opacity=".12"/></svg>`; }
+function renderGuide() {
+  $('#cats').innerHTML = [{ id: 'all', t: { sl: 'Vse', en: 'All', de: 'Alle', it: 'Tutti' } }, ...C.guideCats].map(c => `<button class="${c.id === cat ? 'on' : ''}" data-c="${c.id}">${esc(t(c.t))}</button>`).join('');
+  $('#places').innerHTML = C.guide.map((g, i) => (cat === 'all' || g.cat === cat) ? `<div class="card place"><div class="ph">${phArt(g.art, i)}<em>${esc(g.km)}</em></div><div class="bd"><h3>${esc(g.name)}</h3><div class="tip"><i>${esc(P.host[0])}</i><span>${esc(t(g.tip))}</span></div><div class="row"><a class="btn" href="https://www.google.com/maps/dir/?api=1&destination=${g.lat},${g.lng}" target="_blank" rel="noopener">${svg('pin')}${esc(U('navi'))}</a></div>${g.coupon ? `<div class="coupon"><div><small class="note">${esc(U('coupon'))}</small><b>${esc(t(g.coupon.t))}</b></div><span class="cd">${esc(g.coupon.code)}</span></div>` : ''}</div></div>` : '').join('');
+}
+$('#cats').onclick = e => { const b = e.target.closest('button'); if (b) { cat = b.dataset.c; buzz(8); renderGuide(); } };
+
+/* check-out */
+const coDate = (() => { const d = new Date(); d.setDate(d.getDate() + (P.nightsLeft || 0)); const [h, m] = P.checkOut.split(':'); d.setHours(+h, +m, 0, 0); return d; })();
+function tick() {
+  const ms = Math.max(0, coDate - new Date()), d = Math.floor(ms / 864e5), h = Math.floor(ms % 864e5 / 36e5), m = Math.floor(ms % 36e5 / 6e4);
+  $('#cdL').textContent = U('cdL'); $('#cdV').textContent = (d ? `${d} ${U('days')} ` : '') + `${h} ${U('h')} ${m} ${U('min')}`; $('#cdS').textContent = fill(U('cdS'), { co: P.checkOut });
+  const done = (store.get('chk', [])).filter(Boolean).length, tot = C.checklist.length, k = done / tot, r = 40, L = 2 * Math.PI * r;
+  $('#ring').innerHTML = `<circle cx="50" cy="50" r="${r}" fill="none" stroke="#00000012" stroke-width="9"/><circle cx="50" cy="50" r="${r}" fill="none" stroke="${k === 1 ? '#3ddc84' : '#ff7a45'}" stroke-width="9" stroke-linecap="round" stroke-dasharray="${L * k} ${L}" transform="rotate(-90 50 50)" style="transition:stroke-dasharray .6s"/><text x="50" y="57" text-anchor="middle" font-family="Manrope" font-weight="800" font-size="22" fill="#f4ede1">${done}/${tot}</text>`;
+}
+setInterval(tick, 30000);
+function renderChecks() {
+  const st = store.get('chk', []);
+  $('#checks').innerHTML = C.checklist.map((c, i) => `<label class="chk"><input type="checkbox" data-i="${i}" ${st[i] ? 'checked' : ''}><span class="bx">${svg('check', 3).replace('stroke="currentColor"', 'stroke="#06210f"')}</span><span>${esc(t(c.t))}</span>${c.link ? `<button class="lnk" data-link="${esc(c.link)}" type="button">${esc(U('show360'))}</button>` : ''}</label>`).join('');
+}
+$('#checks').onchange = e => { const st = store.get('chk', []); st[e.target.dataset.i] = e.target.checked; store.set('chk', st); buzz(e.target.checked ? 25 : 8); tick(); if (st.filter(Boolean).length === C.checklist.length) burst(60); };
+$('#checks').onclick = e => { const b = e.target.closest('[data-link]'); if (!b) return; e.preventDefault(); const sc = Object.keys(C.scenes).find(k => C.scenes[k].hotspots.some(h => h.id === b.dataset.link)); const hs = C.scenes[sc].hotspots.find(h => h.id === b.dataset.link); go(0); const f = () => v1.flyTo(hs.yaw, hs.pitch, 55, 1100).then(() => infoSheet(hs)); if (v1.id !== sc) v1.load(sc).then(f); else f(); };
+
+let stars = 0;
+function renderRate() {
+  $('#rtH').textContent = U('rtH'); $('#rtP').textContent = U('rtP');
+  $('#stars').innerHTML = [1, 2, 3, 4, 5].map(i => `<button data-s="${i}" class="${i <= stars ? 'on' : ''}" aria-label="${i}★"><svg viewBox="0 0 24 24">${ICON.star}</svg></button>`).join('');
+  const out = $('#revout');
+  if (!stars) { out.innerHTML = ''; return; }
+  if (stars === 5) {
+    out.innerHTML = `<div class="revout"><h3 style="text-align:center;font-size:20px">${esc(U('th5'))}</h3><p class="note" style="text-align:center;margin:0 0 4px">${esc(U('th5p'))}</p>${[['Google', C.reviews.google, '#4285f4'], ['Booking.com', C.reviews.booking, '#003b95'], ['Airbnb', C.reviews.airbnb, '#ff385c']].map(r => `<a class="btn full" style="background:${r[2]};border-color:transparent;color:#fff" href="${esc(r[1])}" target="_blank" rel="noopener">${svg('star', 2)}${esc(r[0])}</a>`).join('')}</div>`;
+  } else {
+    out.innerHTML = `<div class="revout"><h3 style="font-size:19px">${esc(U('low'))}</h3><p class="note" style="margin:0">${esc(U('lowp'))}</p><textarea id="fb" placeholder="${esc(U('lowPh'))}">${esc(store.get('fb', ''))}</textarea><div id="fbOut"></div></div>`;
+    const upd = () => { const v = $('#fb').value; store.set('fb', v); const msg = fill(U('fbMsg'), { stars, unit: P.unit }) + (v || '…'); $('#fbOut').innerHTML = sendActs(msg, `Feedback ${P.name}`); $('#fbOut .cpm').onclick = e => copy(msg, e.currentTarget); };
+    $('#fb').oninput = upd; upd();
+  }
+}
+$('#stars').onclick = e => { const b = e.target.closest('button'); if (!b) return; stars = +b.dataset.s; buzz(stars === 5 ? [20, 40, 20] : 15); renderRate(); if (stars === 5) burst(140); };
+
+/* confetti */
+const fx = $('#fx'), fc = fx.getContext('2d'); let parts = [], fxOn = false;
+function burst(n) {
+  const r = fx.getBoundingClientRect(); fx.width = r.width; fx.height = r.height;
+  for (let i = 0; i < n; i++) parts.push({ x: r.width / 2, y: r.height * 0.55, vx: (Math.random() - .5) * 13, vy: -Math.random() * 13 - 4, r: Math.random() * 6 + 3, c: ['#ff7a45', '#ffc247', '#3ddc84', '#4aa8ff', '#f4ede1'][i % 5], a: Math.random() * 6, life: 1 });
+  if (!fxOn) { fxOn = true; requestAnimationFrame(fxLoop); }
+}
+function fxLoop() { fc.clearRect(0, 0, fx.width, fx.height); parts = parts.filter(p => p.life > 0); for (const p of parts) { p.vy += 0.35; p.x += p.vx; p.y += p.vy; p.vx *= 0.99; p.a += 0.2; p.life -= 0.009; fc.save(); fc.globalAlpha = Math.min(1, p.life * 2); fc.translate(p.x, p.y); fc.rotate(p.a); fc.fillStyle = p.c; fc.fillRect(-p.r / 2, -p.r / 4, p.r, p.r / 2); fc.restore(); } if (parts.length) requestAnimationFrame(fxLoop); else { fxOn = false; fc.clearRect(0, 0, fx.width, fx.height); } }
+
+/* intro: little-planet unfurl of the real panorama */
+const ic = $('#introCv'); let introOn = true, introSet = () => {}, introPlayed = false;
+(function(){
+  const gl = ic.getContext('webgl'); if (!gl) return;
+  const FSI = `precision highp float;varying vec2 v;uniform sampler2D T;uniform vec4 cam;uniform vec2 pk;
+  void main(){float a=cam.w,r=length(vec2(v.x*a,v.y));float f=cam.z;
+  float th=pk.x>.5?2.*atan(r*tan(f*.25)):atan(r*tan(f*.5));
+  vec2 u=r>0.?vec2(v.x*a,v.y)/r:vec2(0.);vec3 d=vec3(sin(th)*u.x,sin(th)*u.y,-cos(th));
+  float cp=cos(cam.y),sp=sin(cam.y),cy=cos(cam.x),sy=sin(cam.x);
+  float y1=d.y*cp-d.z*sp,z1=d.y*sp+d.z*cp;float x2=d.x*cy-z1*sy,z2=d.x*sy+z1*cy;
+  float lon=atan(x2,-z2),lat=asin(clamp(y1,-1.,1.));
+  vec3 c=texture2D(T,vec2(.5+lon/6.2831853,.5-lat/3.14159265)).rgb;
+  float vg=1.-.25*dot(v*.7,v*.7);gl_FragColor=vec4(c*vg,1.);}`;
+  const sh = (ty, src) => { const x = gl.createShader(ty); gl.shaderSource(x, src); gl.compileShader(x); return x; };
+  const pr = gl.createProgram(); gl.attachShader(pr, sh(gl.VERTEX_SHADER, VS)); gl.attachShader(pr, sh(gl.FRAGMENT_SHADER, FSI)); gl.linkProgram(pr); gl.useProgram(pr);
+  gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer()); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1,-1,1,-1,-1,1,1,1]), gl.STATIC_DRAW);
+  const loc = gl.getAttribLocation(pr, 'p'); gl.enableVertexAttribArray(loc); gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0);
+  const uC = gl.getUniformLocation(pr, 'cam'), uP = gl.getUniformLocation(pr, 'pk');
+  const tex = gl.createTexture(); gl.bindTexture(gl.TEXTURE_2D, tex);
+  [[gl.TEXTURE_MIN_FILTER, gl.LINEAR], [gl.TEXTURE_MAG_FILTER, gl.LINEAR], [gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE], [gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE]].forEach(([k, v]) => gl.texParameteri(gl.TEXTURE_2D, k, v));
+  let ready = false, t0 = 0, iv = 0;
+  // ozadje uvoda sledi izbranemu primeru (1 ilustrirano / 2 studijski 3D / 3 resnične fotografije)
+  introSet = S => { const my = ++iv; getTexture(S).then(im => { if (my !== iv) return; gl.bindTexture(gl.TEXTURE_2D, tex); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGB, gl.RGB, gl.UNSIGNED_BYTE, im); if (!ready) { ready = true; ic.classList.add('ready'); } t0 = performance.now() - (introPlayed ? 1800 : 0); introPlayed = true; upgradeTex(S).then(hq => { if (hq && my === iv) { gl.bindTexture(gl.TEXTURE_2D, tex); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGB, gl.RGB, gl.UNSIGNED_BYTE, hq); } }); }).catch(() => {}); };
+  const ease = k => k < .5 ? 4*k*k*k : 1 - Math.pow(-2*k + 2, 3) / 2;
+  const frame = now => {
+    if (!introOn) return; requestAnimationFrame(frame); if (!ready) return;
+    const w = ic.clientWidth, h = ic.clientHeight, r = Math.min(2, window.devicePixelRatio || 1); if (ic.width !== (w * r | 0)) { ic.width = w * r; ic.height = h * r; }
+    const el = (now - t0) / 1000, k = ease(Math.min(1, Math.max(0, (el - 0.5) / 3.4)));
+    const pitch = -90 + 86 * k, fov = 250 - 160 * k, yaw = -8 + 360 * (1 - k) * 0.35 + (el > 4 ? Math.sin(el * .25) * 6 : 0);
+    gl.viewport(0, 0, ic.width, ic.height);
+    gl.uniform4f(uC, yaw * D2R, pitch * D2R, fov * D2R, ic.width / ic.height); gl.uniform2f(uP, k < 0.78 ? 1 : 0, 0);
+    gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
+  };
+  requestAnimationFrame(frame);
+})();
+$('#inGo').onclick = () => { buzz([15, 30, 15]); $('#intro').classList.add('off'); setTimeout(() => introOn = false, 900); burst(70); store.set('seen', 1); };
+
+/* ================= 3 primeri: ilustrirano · studijski 3D · resnične fotografije ================= */
+const VT = {
+  pickL: { sl: 'Izberite primer prikaza', en: 'Choose a demo style', de: 'Darstellung wählen', it: 'Scegliete lo stile' },
+  head: { sl: 'Izberite primer', en: 'Choose an example', de: 'Beispiel wählen', it: 'Scegliete un esempio' },
+  ilu: { t: { sl: 'Ilustrirano', en: 'Illustrated', de: 'Illustriert', it: 'Illustrato' }, s: { sl: 'Dalmacija kot slikanica', en: 'Dalmatia, storybook style', de: 'Dalmatien als Bilderbuch', it: 'Dalmazia da libro illustrato' },
+    d: { sl: 'Ista Vila Maestral, narisana v slogu ilustracije – tople barve, obrobe, risano nebo in morje. Brez kamere.', en: 'The same Vila Maestral drawn as an illustration – warm colours, ink outlines, painted sky and sea. No camera.', de: 'Dieselbe Vila Maestral als Illustration – warme Farben, Konturen, gemalter Himmel und Meer. Ohne Kamera.', it: 'La stessa Vila Maestral disegnata come un\'illustrazione – colori caldi, contorni, cielo e mare dipinti. Senza fotocamera.' } },
+  studio: { t: { sl: 'Studijski 3D', en: 'Studio 3D', de: 'Studio-3D', it: 'Studio 3D' }, s: { sl: 'programsko izrisani prostori', en: 'computer-rendered rooms', de: 'gerenderte Räume', it: 'stanze renderizzate' },
+    d: { sl: 'Kamnita hiša ob morju, v celoti izrisana v 3D s svetlobo in sencami. Tako zgleda "idealen" primer.', en: 'Stone house by the sea, fully rendered in 3D with light and shadows. The "ideal" showcase.', de: 'Steinhaus am Meer, komplett in 3D mit Licht und Schatten gerendert. Das ideale Vorzeigebeispiel.', it: 'Casa in pietra sul mare, interamente in 3D con luci e ombre. L\'esempio ideale.' } },
+  real: { t: { sl: 'Resnične fotografije', en: 'Real photos', de: 'Echte Fotos', it: 'Foto reali' }, s: { sl: 'pravi 360° posnetki', en: 'actual 360° shots', de: 'echte 360°-Aufnahmen', it: 'veri scatti 360°' },
+    d: { sl: 'Isti pregled s pravimi 360° fotografijami (npr. Insta360 X4). Lahko izberete tudi svoje panorame.', en: 'The same walkthrough with real 360° photos (e.g. Insta360 X4). You can also pick your own panoramas.', de: 'Derselbe Rundgang mit echten 360°-Fotos (z. B. Insta360 X4). Eigene Panoramen sind auch möglich.', it: 'Lo stesso percorso con vere foto 360° (es. Insta360 X4). Potete anche scegliere le vostre panoramiche.' } },
+  upH: { sl: 'Vaše 360° fotografije', en: 'Your 360° photos', de: 'Ihre 360°-Fotos', it: 'Le vostre foto 360°' },
+  upP: { sl: 'Izberite 1–6 panoram (equirectangular JPG, razmerje 2:1 – npr. izvoz iz Insta360 X4). Vrstni red izbire = pot gosta. Slike ostanejo samo v tem brskalniku, nič se ne nalaga na splet.', en: 'Pick 1–6 panoramas (equirectangular JPG, 2:1 – e.g. an Insta360 X4 export). The order you pick them in = the guest\'s route. Photos stay in this browser only; nothing is uploaded.', de: 'Wählen Sie 1–6 Panoramen (equirektangulares JPG, 2:1 – z. B. Insta360-X4-Export). Auswahlreihenfolge = Weg des Gastes. Die Fotos bleiben nur in diesem Browser.', it: 'Scegliete 1–6 panoramiche (JPG equirettangolare, 2:1 – es. export Insta360 X4). L\'ordine di scelta = il percorso dell\'ospite. Le foto restano solo in questo browser.' },
+  upB: { sl: 'Izberi fotografije', en: 'Choose photos', de: 'Fotos auswählen', it: 'Scegli foto' },
+  upS: { sl: 'JPG ali PNG · do 6 datotek', en: 'JPG or PNG · up to 6 files', de: 'JPG oder PNG · bis 6 Dateien', it: 'JPG o PNG · fino a 6 file' },
+  upTip: { sl: 'Namig: nato odprite ?edit=true in postavite točke na prave predmete.', en: 'Tip: then open ?edit=true and place hotspots on real objects.', de: 'Tipp: dann ?edit=true öffnen und Hotspots setzen.', it: 'Suggerimento: poi aprite ?edit=true e posizionate gli hotspot.' },
+  busy: { sl: 'Pripravljam panorame …', en: 'Preparing panoramas …', de: 'Panoramen werden vorbereitet …', it: 'Preparo le panoramiche …' },
+  notPano: { sl: 'ni 2:1 – morda ni 360° panorama', en: 'not 2:1 – may not be a 360° panorama', de: 'nicht 2:1 – evtl. kein 360°-Panorama', it: 'non 2:1 – forse non è una 360°' },
+  photo: { sl: 'Fotografija', en: 'Photo', de: 'Foto', it: 'Foto' },
+  local: { sl: 'Vaš posnetek · samo v tem brskalniku', en: 'Your shot · in this browser only', de: 'Ihre Aufnahme · nur in diesem Browser', it: 'Il vostro scatto · solo in questo browser' },
+  next: { sl: 'Naprej', en: 'Next', de: 'Weiter', it: 'Avanti' }, back: { sl: 'Nazaj', en: 'Back', de: 'Zurück', it: 'Indietro' },
+  again: { sl: 'Izberi druge fotografije', en: 'Choose other photos', de: 'Andere Fotos wählen', it: 'Scegli altre foto' },
+  switched: { sl: 'Primer:', en: 'Example:', de: 'Beispiel:', it: 'Esempio:' }
+};
+const VORDER = ['ilu', 'studio', 'real'];
+const ARR0 = C.arrival.slice(), BASE = {};
+Object.keys(C.scenes).forEach(id => BASE[id] = { img: C.scenes[id].img, lq: C.scenes[id].lq });
+const realIds = [];
+let homeId = 'apartma';
+let variant = VORDER.includes(qs.get('v')) ? qs.get('v') : store.get('variant', 'ilu');
+if (!VORDER.includes(variant)) variant = 'ilu';
+
+// resnični prizori iz CONFIG.real
+function addRealScenes(list) {
+  realIds.length = 0;
+  list.forEach((r, i) => {
+    const id = r.id || ('real' + (i + 1));
+    C.scenes[id] = Object.assign({ yaw: 0, pitch: 0, title: { sl: VT.photo.sl + ' ' + (i + 1), en: VT.photo.en + ' ' + (i + 1), de: VT.photo.de + ' ' + (i + 1), it: VT.photo.it + ' ' + (i + 1), hr: 'Fotografija ' + (i + 1), es: 'Foto ' + (i + 1), fr: 'Photo ' + (i + 1) } }, r, { id: undefined });
+    realIds.push(id);
+  });
+  realIds.forEach((id, i) => {
+    const sc = C.scenes[id];
+    if (!sc.hotspots || !sc.hotspots.length) {
+      sc.hotspots = [];
+      if (i < realIds.length - 1) sc.hotspots.push({ type: 'nav', yaw: 0, pitch: -14, to: realIds[i + 1], title: VT.next });
+      if (i > 0) sc.hotspots.push({ type: 'nav', yaw: 180, pitch: -14, to: realIds[i - 1], title: VT.back });
+    }
+  });
+}
+if (Array.isArray(C.real) && C.real.length) addRealScenes(C.real);
+const realHome = () => (C.realHome && C.scenes[C.realHome]) ? C.realHome : realIds[realIds.length - 1];
+const thumb = v => v === 'ilu' ? 'assets/ilu/parking_lq.jpg' : v === 'studio' ? BASE.parking.lq : (realIds.length ? (C.scenes[realIds[0]].thumb || C.scenes[realIds[0]].lq || C.scenes[realIds[0]].img) : '');
+
+function applyVariant(v, quiet) {
+  if (v === 'real' && !realIds.length) { realSheet(); return; }
+  variant = v; store.set('variant', v);
+  if (v === 'real') {
+    C.arrival = realIds.slice();
+    homeId = realHome();
+  } else {
+    const dir = v === 'ilu' ? 'assets/ilu/' : '';
+    Object.keys(BASE).forEach(id => { const b = BASE[id]; C.scenes[id].img = dir ? b.img.replace('assets/', dir) : b.img; C.scenes[id].lq = dir ? b.lq.replace('assets/', dir) : b.lq; });
+    C.arrival = ARR0.slice(); homeId = 'apartma';
+  }
+  document.body.dataset.variant = v;
+  $('#exChip span').textContent = VORDER.indexOf(v) + 1;
+  curStep = 0; renderSteps();
+  const f = v1.el.querySelector('.vfade'); f.classList.add('on');
+  setTimeout(() => v1.load(C.arrival[0]).then(() => f.classList.remove('on')).catch(() => f.classList.remove('on')), 250);
+  if (v2) v2.load(homeId).catch(() => {});
+  if (introOn) introSet(C.scenes[C.arrival[0]]);
+  renderPick();
+  if (!quiet) toast(t(VT.switched) + ' ' + t(VT[v].t));
+}
+
+function renderPick() {
+  $('#inPickL').textContent = t(VT.pickL);
+  $('#inPick').innerHTML = VORDER.map((v, i) => { const im = thumb(v); return `<button class="${v === variant ? 'on' : ''}" data-v="${v}"><span class="k">${i + 1}</span><i ${im ? `style="background-image:url('${esc(im)}')"` : ''}>${im ? '' : '📷'}</i><b>${esc(t(VT[v].t))}</b><small>${esc(t(VT[v].s))}</small></button>`; }).join('');
+}
+$('#inPick').onclick = e => { const b = e.target.closest('button'); if (!b) return; buzz(10); if (b.dataset.v === variant && (b.dataset.v !== 'real' || realIds.length)) return; applyVariant(b.dataset.v); };
+
+$('#exChip').onclick = () => openSheet(`<h3>${esc(t(VT.head))}</h3>` + VORDER.map((v, i) => { const im = thumb(v); return `<button class="excard ${v === variant ? 'on' : ''}" data-v="${v}"><i ${im ? `style="background-image:url('${esc(im)}')"` : ''}>${im ? '' : '📷'}</i><span><b>${i + 1} · ${esc(t(VT[v].t))}</b><small>${esc(t(VT[v].d))}</small></span></button>`; }).join(''),
+  el => el.querySelectorAll('.excard').forEach(b => b.onclick = () => { const v = b.dataset.v; if (v === 'real' && !realIds.length) { realSheet(); return; } closeSheet(); if (v !== variant) applyVariant(v); }));
+
+// lastne panorame: pomanjšamo v brskalniku (4096 polna, 1024 predogled) – brez nalaganja na strežnik
+async function decodeTo(file, w) {
+  let bm;
+  try { bm = await createImageBitmap(file, { resizeWidth: w, resizeHeight: w / 2, resizeQuality: 'high' }); }
+  catch (e) { bm = await createImageBitmap(file); }
+  const c = document.createElement('canvas'); c.width = w; c.height = w / 2;
+  c.getContext('2d').drawImage(bm, 0, 0, w, w / 2);
+  const ratio = bm.width / bm.height; bm.close && bm.close();
+  return { c, ratio };
+}
+function realSheet() {
+  openSheet(`<h3>${esc(t(VT.upH))}</h3><p class="note" style="font-size:14px;margin:6px 0 0">${esc(t(VT.upP))}</p>
+    <label class="upl"><input type="file" accept="image/jpeg,image/png,image/webp" multiple><span style="font-size:30px">📷</span><b>${esc(t(realIds.length ? VT.again : VT.upB))}</b><small>${esc(t(VT.upS))}</small></label>
+    <div id="upList" class="note" style="margin-top:10px"></div><p class="note" style="margin-top:10px">${esc(t(VT.upTip))}</p>`, el => {
+    el.querySelector('input').onchange = async e => {
+      const files = [...e.target.files].slice(0, 6); if (!files.length) return;
+      const out = el.querySelector('#upList'); out.textContent = t(VT.busy);
+      const max = Math.min(4096, (v1.gl && v1.gl.getParameter(v1.gl.MAX_TEXTURE_SIZE)) || 4096);
+      const list = [], warn = [];
+      for (let i = 0; i < files.length; i++) {
+        try {
+          const big = await decodeTo(files[i], max), small = await decodeTo(files[i], 1024);
+          const key = 'local:' + Date.now() + ':' + i;
+          texCache[key] = small.c; hqCache[key] = big.c;
+          if (Math.abs(big.ratio - 2) > 0.08) warn.push(files[i].name + ' – ' + t(VT.notPano));
+          const nm = files[i].name.replace(/\.[^.]+$/, '').replace(/[_-]+/g, ' ').slice(0, 28);
+          let th = ''; if (i === 0) { const tc = document.createElement('canvas'); tc.width = 320; tc.height = 160; tc.getContext('2d').drawImage(small.c, 0, 0, 320, 160); th = tc.toDataURL('image/jpeg', 0.7); }
+          list.push({ id: 'local' + (i + 1), img: key, thumb: th, title: { sl: nm, en: nm, de: nm, it: nm }, hint: VT.local });
+        } catch (err) { warn.push(files[i].name + ' ✕'); }
+      }
+      if (!list.length) { out.textContent = warn.join(' · '); return; }
+      realIds.forEach(id => { if (id.startsWith('local')) delete C.scenes[id]; });
+      addRealScenes(list);
+      out.textContent = warn.join(' · ');
+      setTimeout(() => { closeSheet(); applyVariant('real'); }, warn.length ? 1600 : 200);
+    };
+  });
+}
+
+/* hidden editor: ?edit=true, #edit, or 5 taps on the logo */
+// en klik na logo = nazaj na predstavitveno stran (index.html); 5 hitrih klikov = način urejanja
+const canBack = !qs.has('embed');
+if (canBack) { $('#logo').setAttribute('aria-label', 'Welcomi360° – nazaj na predstavitev'); }
+let navT;
+let taps = 0, tapT; $('#logo').onclick = () => { taps++; clearTimeout(tapT); clearTimeout(navT); if (canBack && taps === 1) navT = setTimeout(() => { if (taps === 1) location.href = 'index.html'; }, 380); tapT = setTimeout(() => taps = 0, 1200); if (taps >= 5) { taps = 0; editMode = !editMode; toast(U('edit') + (editMode ? ' ✓' : ' ✕')); [v1, v2].forEach(v => v && (v.mark = null, v.dirty = true)); } };
+
+if (variant === 'real' && !realIds.length) variant = 'ilu';
+renderAll();
+applyVariant(variant, true);
+if (variant !== 'real') { getTexture(C.scenes.apartma).catch(() => {}); upgradeTex(C.scenes.vhod); }
+}
+</script>
+</body>
+</html>
