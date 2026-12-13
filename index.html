@@ -31,6 +31,9 @@ a{color:inherit}
 :focus-visible{outline:3px solid #ffb27d;outline-offset:2px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
+<!-- RAXDEV Cloud: ena Google prijava, meni aplikacij in shranjevanje v oblak (mora biti pred kodo aplikacije) -->
+<script src="/assets/rx-cloud/rx-cloud.js"></script>
+<script>if (window.RXCloud) RXCloud.init({ app: 'welcomi360', compact: true, size: 38, slot: '[data-rx-slot]', theme: 'bg', hubOnly: true });</script>
 </head>
 <body>
 
@@ -50,6 +53,7 @@ a{color:inherit}
 .lang button:hover i{opacity:1}
 .lang button.on{background:#fff}.lang button.on i{opacity:1;transform:scale(1.06)}
 @media(max-width:560px){.top{gap:6px;padding:12px 12px}.lang button{width:28px;height:28px}.lang button i{width:20px;height:20px}.lang{padding:2px}}
+@media(max-width:430px){.top [data-rx-slot]{position:absolute;right:12px;top:calc(100% - 6px)}.top .rxc-pop{top:108px!important;max-height:calc(100vh - 128px)!important}}
 .raxwrap{max-width:960px;margin:0 auto;padding:0 16px}.raxwrap .rax{margin:28px 0 10px}
 .copy{position:absolute;left:0;right:0;bottom:0;z-index:4;padding-bottom:clamp(22px,5vh,52px)}
 .copy h1{font-size:clamp(40px,7.2vw,76px);max-width:11ch}
@@ -88,7 +92,7 @@ a{color:inherit}
   <div class="hs" id="hs"><span class="tap" id="tap"></span><span class="dot"></span><svg class="hand" id="hand" viewBox="0 0 24 24" fill="#fff" stroke="#12232b" stroke-width="1.2"><path d="M9 11V5a1.5 1.5 0 0 1 3 0v5M12 10V4a1.5 1.5 0 0 1 3 0v6M15 10V6a1.5 1.5 0 0 1 3 0v8a7 7 0 0 1-7 7c-3 0-4.5-1.5-6-4l-2-3.5a1.5 1.5 0 0 1 2.6-1.5L9 14z"/></svg></div>
   <div class="card" id="card" aria-live="polite"></div>
   <div class="fade" id="fade"></div>
-  <div class="top"><a class="brandlogo" href="#" id="brandLogo" aria-label="Welcomi360 by RAXDEV"></a><div class="lang" id="lang" role="group" aria-label="Language"></div></div>
+  <div class="top"><a class="brandlogo" href="#" id="brandLogo" aria-label="Welcomi360 by RAXDEV"></a><div class="lang" id="lang" role="group" aria-label="Language"></div><span data-rx-slot></span></div>
   <div class="copy"><div class="w">
     <h1 data-k="h1">Vaš apartma. Vsa navodila. En klik.</h1>
     <p data-k="hp">Digitalna recepcija v 360°: gost pred prihodom vidi pot do vrat, kode, navodila za vsako napravo in vaše nasvete – na telefonu, brez aplikacije in brez klicev ob polnoči.</p>
