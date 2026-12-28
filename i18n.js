@@ -221,7 +221,7 @@ window.BRAND = "Welcomi360";
     es: ["Creado en", "Ideas que cobran vida en pantalla.", "Todos los proyectos, juegos y sitios web", "Visitar RAXDEV →"],
     fr: ["Créé chez", "Des idées qui prennent vie à l'écran.", "Tous les projets, jeux et sites web", "Visiter RAXDEV →"]
   };
-  const URL_RX = "https://raxdev-apps.github.io/?utm_source=welcomi360&utm_medium=banner&utm_campaign=v1";
+  const URL_RX = "https://raxdevlab.com/?utm_source=welcomi360&utm_medium=banner&utm_campaign=v1";
   const LOGO = '<svg class="rxlogo" viewBox="0 0 46 32" width="64" aria-hidden="true"><defs><linearGradient id="rxs" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FAFAFB"/><stop offset=".45" stop-color="#C9CDD2"/><stop offset=".55" stop-color="#A9AEB4"/><stop offset="1" stop-color="#E6E7E9"/></linearGradient></defs><g fill="url(#rxs)" stroke="#5B6068" stroke-width=".35"><path d="M2 2h12.2c5.3 0 8.6 2.9 8.6 7.4 0 3.6-2.1 6.1-5.5 7l-2.6-3.9c1.6-.5 2.5-1.6 2.5-3.1 0-2-1.4-3.1-3.6-3.1H7.6V30H2z"/><path d="M19.6 2h6.4l17.6 28h-6.4z"/><path d="M37.6 2H44L30.3 23.8l-3.2-5.1z"/><path d="M12.6 17.2h6.2L26 30h-6.4z" opacity=".92"/></g></svg>';
   window.rxBanner = function (l) {
     const r = RAXI[l] || RAXI.en;

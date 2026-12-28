@@ -8,6 +8,6 @@ Digitalna recepcija za apartmaje, sobe in hotele: 360° pot do vrat, kode za sef
 - Trije načini prikaza / Three styles: ilustrirano, studijski 3D, resnične fotografije
 - Čist HTML/CSS/JS, brez build koraka (GitHub Pages)
 
-**Demo:** https://raxdev-apps.github.io/welcomi360/ · **RAXDEV:** https://raxdev-apps.github.io/
+**Demo:** https://raxdevlab.com/welcomi360/ · **RAXDEV:** https://raxdevlab.com/
 
 Datoteke: `index.html` (predstavitvena stran), `demo.html` (aplikacija za goste), `i18n.js` (prevodi in RAXDEV pasica), `icons/`, `assets/`. Vsi vzorčni podatki (Vila Maestral, kode, Wi-Fi) so izmišljeni.
